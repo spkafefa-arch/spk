@@ -1,0 +1,30 @@
+{
+ "name": "SpK Numbers Academy",
+ "short_name": "SpK Academy",
+ "lang": "sw",
+ "description": "Hisabati Darasa la III–VII: English Medium au Kiswahili, bila intaneti.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#F3F6FF",
+ "theme_color": "#3B4BD8",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
