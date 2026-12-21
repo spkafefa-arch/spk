@@ -2937,5 +2937,127 @@ button{font-size:20px;font-weight:600}input,select,textarea{font-size:20px}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
+  <script>
+(function () {
+  const LOCK_KEY = 'spk_remote_lock_v1';
+  const SEEN_NET_KEY = 'spk_last_net_v1';
+  const MAX_OFFLINE_DAYS = 30;
+  const norm = (s) => String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+
+  function idbSet(k, v) {
+    try {
+      const req = indexedDB.open('spk_licence_v2', 1);
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
+      req.onsuccess = () => {
+        try {
+          const tx = req.result.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put(v, k);
+        } catch (e) {}
+      };
+    } catch (e) {}
+  }
+
+  function idbGet(k) {
+    return new Promise((res) => {
+      try {
+        const req = indexedDB.open('spk_licence_v2', 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
+        req.onsuccess = () => {
+          try {
+            const tx = req.result.transaction('kv', 'readonly');
+            const g = tx.objectStore('kv').get(k);
+            g.onsuccess = () => res(g.result || null);
+            g.onerror = () => res(null);
+          } catch (e) { res(null); }
+        };
+        req.onerror = () => res(null);
+      } catch (e) { res(null); }
+    });
+  }
+
+  function showLockOverlay(title, msg, showRetry) {
+    let box = document.getElementById('spk-remote-gate');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'spk-remote-gate';
+      box.style.cssText = 'position:fixed;inset:0;z-index:99998;background:#173F70;color:#fff;overflow:auto;font:17px/1.45 system-ui,Arial,sans-serif;padding:26px 18px';
+      document.body.appendChild(box);
+    }
+    const info = window.SPKLIC && SPKLIC.info ? SPKLIC.info() : null;
+    const lid = info ? info.lid : '';
+    const dev = info ? info.dev : (localStorage.getItem('spk_device_v2') || '');
+    box.innerHTML = `<div style="max-width:580px;margin:0 auto">
+      <h1 style="font-size:25px;margin:0 0 10px;color:#fff">SpK Numbers Academy</h1>
+      <div style="background:#fff;color:#1f2733;border-radius:14px;padding:18px;margin:14px 0">
+        <h2 style="font-size:19px;margin:0 0 8px;color:#b3261e">${title}</h2>
+        <p style="margin:0 0 12px">${msg}</p>
+        ${lid ? `<p style="margin:4px 0;font-size:14px;color:#555">Licence: <b>${lid}</b></p>` : ''}
+        ${dev ? `<p style="margin:4px 0;font-size:14px;color:#555">Device code: <b>${dev}</b></p>` : ''}
+        <p style="margin:12px 0 0;font-size:14px;color:#555">Learner profiles and progress are kept safe on this device.</p>
+        ${showRetry ? '<p style="margin:14px 0 0"><button id="spk-recheck" style="font:inherit;font-weight:700;padding:10px 18px;border:0;border-radius:10px;background:#0D9488;color:#fff;cursor:pointer">Check online now</button></p>' : ''}
+      </div>
+      <p style="font-size:14px;color:#dbe6f5">Silas Singili · M-Pesa, WhatsApp & calls: 0767036304 · spkafefa@gmail.com</p>
+    </div>`;
+    const btn = document.getElementById('spk-recheck');
+    if (btn) btn.onclick = () => checkStatus(true);
+  }
+
+  function hideLockOverlay() {
+    const box = document.getElementById('spk-remote-gate');
+    if (box) box.remove();
+  }
+
+  async function checkStatus(manual) {
+    const savedLock = localStorage.getItem(LOCK_KEY) || await idbGet(LOCK_KEY);
+    if (savedLock) {
+      showLockOverlay('Licence suspended', savedLock, true);
+    }
+
+    const info = window.SPKLIC && SPKLIC.info ? SPKLIC.info() : null;
+    const lid = norm(info && info.lid);
+    const dev = norm((info && info.dev) || localStorage.getItem('spk_device_v2'));
+
+    try {
+      const res = await fetch('./status.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('offline');
+      const data = await res.json();
+      const now = String(Date.now());
+      localStorage.setItem(SEEN_NET_KEY, now);
+      idbSet(SEEN_NET_KEY, now);
+
+      const list = Array.isArray(data.blocked) ? data.blocked.map(norm) : [];
+      const isBlocked = (lid && list.includes(lid)) || (dev && list.includes(dev));
+
+      if (isBlocked) {
+        const msg = data.message || 'This licence has been suspended. Contact Silas Singili (+255 767036304).';
+        localStorage.setItem(LOCK_KEY, msg);
+        idbSet(LOCK_KEY, msg);
+        showLockOverlay('Licence suspended', msg, true);
+      } else {
+        localStorage.removeItem(LOCK_KEY);
+        idbSet(LOCK_KEY, '');
+        hideLockOverlay();
+      }
+    } catch (e) {
+      const lastNet = Number(localStorage.getItem(SEEN_NET_KEY) || await idbGet(SEEN_NET_KEY)) || Date.now();
+      if (!localStorage.getItem(SEEN_NET_KEY)) {
+        localStorage.setItem(SEEN_NET_KEY, String(lastNet));
+        idbSet(SEEN_NET_KEY, String(lastNet));
+      }
+      const daysOffline = (Date.now() - lastNet) / 864e5;
+      if (daysOffline > MAX_OFFLINE_DAYS) {
+        showLockOverlay('Quick online check needed', 'Please turn on mobile data or Wi-Fi for a few seconds so SpK Numbers Academy can verify your licence.', true);
+      } else if (manual) {
+        alert('Still offline. Please check your internet connection and try again.');
+      }
+    }
+  }
+
+  window.addEventListener('online', () => checkStatus(false));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(() => checkStatus(false), 800));
+  else setTimeout(() => checkStatus(false), 800);
+})();
+</script>
+
 </body>
 </html>
