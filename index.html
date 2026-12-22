@@ -3057,7 +3057,338 @@ button{font-size:20px;font-weight:600}input,select,textarea{font-size:20px}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(() => checkStatus(false), 800));
   else setTimeout(() => checkStatus(false), 800);
 })();
+<script>
+(function () {
+  const ACC_KEY = 'spk_guardian_acc_v1';
+  const PLANS = [
+    { id: 'ind', name: 'Individual', price: 'TZS 20,000', desc: '1 authorised device · 1 learner' },
+    { id: 'fam', name: 'Family', price: 'TZS 35,000', desc: '2 authorised devices · 2 learners per device' },
+    { id: 'pre', name: 'Premium Family', price: 'TZS 60,000', desc: '4 authorised devices · 3 learners per device' }
+  ];
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const getAcc = () => { try { return JSON.parse(localStorage.getItem(ACC_KEY) || 'null'); } catch (e) { return null; } };
+  const saveAcc = (obj) => localStorage.setItem(ACC_KEY, JSON.stringify(obj));
+
+  function getDeviceCode() {
+    const info = window.SPKLIC && SPKLIC.info ? SPKLIC.info() : null;
+    const raw = (info && info.dev) || localStorage.getItem('spk_device_v2') || '';
+    const clean = raw.toUpperCase().replace(/[^0-9A-Z]/g, '');
+    return clean.length === 10 ? clean.slice(0, 5) + '-' + clean.slice(5) : (raw || 'LOADING...');
+  }
+
+  function injectStyles() {
+    if (document.getElementById('spk-access-css')) return;
+    const st = document.createElement('style');
+    st.id = 'spk-access-css';
+    st.textContent = `
+      #spk-access-portal{position:fixed;inset:0;z-index:99990;background:#eef3f9;color:#1e293b;overflow-y:auto;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:18px 14px 36px}
+      .spk-wrap{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:start}
+      @media(max-width:820px){.spk-wrap{grid-template-columns:1fr}}
+      .spk-card{background:#fff;border:1.5px solid #cbd5e1;border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+      .spk-title{font-size:22px;font-weight:800;color:#173F70;margin:0 0 2px}
+      .spk-sub{font-size:13.5px;color:#475569;margin:0 0 10px}
+      .spk-net{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#15803d;margin-bottom:14px}
+      .spk-net.off{background:#fef3c7;color:#b45309}
+      .spk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+      .spk-tab{font:inherit;font-weight:700;font-size:14px;padding:10px 8px;border-radius:11px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;cursor:pointer;text-align:center}
+      .spk-tab.on{background:#173F70;color:#fff;border-color:#173F70}
+      .spk-panel{border:1.5px solid #bfdbfe;background:#f8fbff;border-radius:14px;padding:15px}
+      .spk-panel-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+      .spk-panel-hd b{font-size:16px;color:#173F70}
+      .spk-panel-hd span{font-size:12.5px;font-weight:700;color:#1d4ed8}
+      .spk-hint{font-size:13px;color:#475569;margin:0 0 12px}
+      .spk-lbl{display:block;font-size:12.5px;font-weight:800;color:#334155;margin:10px 0 4px}
+      .spk-in,.spk-sel{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a}
+      .spk-in:focus,.spk-sel:focus{outline:none;border-color:#1d4ed8}
+      .spk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+      @media(max-width:520px){.spk-grid2{grid-template-columns:1fr}}
+      .spk-btn{width:100%;font:inherit;font-weight:800;font-size:15px;padding:12px 16px;border:0;border-radius:11px;background:#1d4ed8;color:#fff;cursor:pointer;margin-top:14px}
+      .spk-btn.teal{background:#0D9488}
+      .spk-plans3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+      @media(max-width:600px){.spk-plans3{grid-template-columns:1fr}}
+      .spk-pbox{border:1.5px solid #cbd5e1;border-radius:11px;padding:10px;background:#fff;cursor:pointer;text-align:left}
+      .spk-pbox.on{border-color:#0D9488;background:#f0fdfa;box-shadow:0 0 0 1.5px #0D9488}
+      .spk-pbox .pn{font-weight:800;font-size:13.5px;color:#0f172a}
+      .spk-pbox .pp{font-weight:800;font-size:15px;color:#0D9488;margin:2px 0}
+      .spk-pbox .pd{font-size:11.5px;color:#475569}
+      .spk-devbox{background:#f1f5f9;border:1.5px solid #cbd5e1;border-radius:11px;padding:11px 13px;margin:8px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .spk-devcode{font:800 17px/1.2 ui-monospace,Consolas,monospace;color:#173F70;letter-spacing:.5px}
+      .spk-copybtn{font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:8px;border:1px solid #94a3b8;background:#fff;cursor:pointer}
+      .spk-side-plan{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;margin-top:8px;background:#f8fafc}
+      .spk-err{color:#b91c1c;font-size:13px;font-weight:700;margin-top:8px}
+      .spk-ok{color:#15803d;font-size:13px;font-weight:700;margin-top:8px}
+      .spk-link{background:none;border:0;color:#1d4ed8;font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0;margin-top:10px;text-decoration:underline}
+    `;
+    document.head.appendChild(st);
+  }
+
+  function applyOfflineKey(rawKey) {
+    const cleanKey = String(rawKey || '').trim();
+    if (!cleanKey) return false;
+    // Feed into native SPKLIC gate input if present, otherwise store directly
+    const nativeInput = document.querySelector('#spk-gate textarea, #spk-gate input[type="text"]');
+    const nativeBtn = document.querySelector('#spk-gate button');
+    if (nativeInput && nativeBtn) {
+      nativeInput.value = cleanKey;
+      nativeInput.dispatchEvent(new Event('input', { bubbles: true }));
+      nativeBtn.click();
+      return true;
+    }
+    return false;
+  }
+
+  function renderPortal(defaultTab) {
+    injectStyles();
+    let root = document.getElementById('spk-access-portal');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'spk-access-portal';
+      document.body.appendChild(root);
+    }
+
+    let tab = defaultTab || 'activate';
+    let selPlan = 1; // Family default
+
+    function draw() {
+      const dev = getDeviceCode();
+      const online = navigator.onLine;
+      const acc = getAcc();
+
+      let bodyHtml = '';
+      if (tab === 'activate') {
+        bodyHtml = `
+          <div class="spk-panel">
+            <div class="spk-panel-hd">
+              <b>✨ Simple 1-Step Activation</b>
+              <span>Register & Activate in One Click</span>
+            </div>
+            <p class="spk-hint">Paste the <b>Activation Key (SPK-...)</b> sent by WhatsApp/SMS for this device.</p>
+            <label class="spk-lbl">Activation Key</label>
+            <input class="spk-in" id="sa-key" placeholder="SPK-..." autocomplete="off">
+            <label class="spk-lbl" style="margin-top:14px">YOUR QUICK ACCOUNT SETUP (PARENT / TEACHER / GUARDIAN)</label>
+            <div class="spk-grid2">
+              <input class="spk-in" id="sa-name" placeholder="Your Full Name (e.g. Mama Kend)" value="${esc(acc ? acc.name : '')}">
+              <input class="spk-in" id="sa-contact" placeholder="Phone / Email (e.g. 0712345678)" value="${esc(acc ? acc.contact : '')}">
+              <select class="spk-sel" id="sa-role">
+                <option value="Parent">Parent</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Guardian">Guardian</option>
+              </select>
+              <input class="spk-in" id="sa-pass" type="password" placeholder="Create Password (min 6 chars)">
+            </div>
+            <button class="spk-btn" id="sa-go">Register & Start Learning</button>
+            <div id="sa-msg"></div>
+          </div>`;
+      } else if (tab === 'buy') {
+        bodyHtml = `
+          <div class="spk-panel" style="border-color:#99f6e4;background:#f4fbfa">
+            <div class="spk-panel-hd">
+              <b style="color:#0f766e">🛒 Simple 3-Step Order</b>
+            </div>
+            <p class="spk-hint">Select your plan below, pay via Mobile Money to <b>0767 036304 (Silas Singili)</b>, enter your payment reference, and request your activation key.</p>
+            <div class="spk-plans3">
+              ${PLANS.map((p, i) => `
+                <button type="button" class="spk-pbox ${selPlan === i ? 'on' : ''}" data-p="${i}">
+                  <div class="pn">${p.name}</div>
+                  <div class="pp">${p.price}</div>
+                  <div class="pd">${p.desc}</div>
+                </button>`).join('')}
+            </div>
+            <div class="spk-grid2">
+              <input class="spk-in" id="sb-name" placeholder="Your Full Name / School">
+              <input class="spk-in" id="sb-contact" placeholder="WhatsApp Phone / Email">
+              <select class="spk-sel" id="sb-role">
+                <option value="Parent">Parent</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Guardian">Guardian</option>
+              </select>
+              <select class="spk-sel" id="sb-meth">
+                <option>Vodacom M-Pesa</option>
+                <option>Mixx by Yas</option>
+                <option>Airtel Money</option>
+                <option>HaloPesa</option>
+                <option>Selar Online Checkout</option>
+              </select>
+            </div>
+            <input class="spk-in" id="sb-ref" style="margin-top:10px" placeholder="Payment Transaction ID / Reference (or 'Request invoice')">
+            <button class="spk-btn teal" id="sb-go">Submit Order for Activation Key</button>
+            <div id="sb-msg"></div>
+          </div>`;
+      } else {
+        bodyHtml = `
+          <div class="spk-panel">
+            <p class="spk-hint"><b>Returning Parent / Teacher / Guardian:</b> Sign in with your phone/email or name and password. New customer? Use <b>Start / Activate</b> to register and activate in one step.</p>
+            <label class="spk-lbl">Name or Phone / Email</label>
+            <input class="spk-in" id="si-user" placeholder="e.g. 0712345678" value="${esc(acc ? acc.contact : '')}">
+            <label class="spk-lbl">Password</label>
+            <input class="spk-in" id="si-pass" type="password" placeholder="Enter your password">
+            <button class="spk-btn" id="si-go">👤 Sign In to Parent / Teacher Area</button>
+            <div style="text-align:right">
+              <button type="button" class="spk-link" id="si-rec">Forgot password? Recover with Device Code</button>
+            </div>
+            <div id="si-msg"></div>
+          </div>`;
+      }
+
+      root.innerHTML = `
+        <div class="spk-wrap">
+          <div class="spk-card">
+            <h1 class="spk-title">SpK Numbers Academy Access</h1>
+            <p class="spk-sub">Separate Parent/Teacher/Guardian & Learner Environments</p>
+            <div class="spk-net ${online ? '' : 'off'}">${online ? '📶 Online' : '📴 Offline Mode'}</div>
+            <div class="spk-tabs">
+              <button type="button" class="spk-tab ${tab === 'activate' ? 'on' : ''}" data-t="activate">Start / Activate</button>
+              <button type="button" class="spk-tab ${tab === 'buy' ? 'on' : ''}" data-t="buy">Buy Licence</button>
+              <button type="button" class="spk-tab ${tab === 'signin' ? 'on' : ''}" data-t="signin">Sign In</button>
+            </div>
+            ${bodyHtml}
+          </div>
+
+          <div style="display:grid;gap:16px">
+            <div class="spk-card">
+              <h2 style="font-size:16px;margin:0 0 8px;color:#173F70">📱 This Device Identification</h2>
+              <div class="spk-devbox">
+                <div>
+                  <div style="font-size:11.5px;color:#475569">Browser Device ID (share with seller for key binding)</div>
+                  <div class="spk-devcode" id="spk-dev-txt">${esc(dev)}</div>
+                </div>
+                <button type="button" class="spk-copybtn" id="spk-copy-dev">Copy</button>
+              </div>
+              <p style="font-size:12.5px;color:#475569;margin:0">Device identifiers manage authorised slots per licence. Add this app to your Home Screen before activating so your device code stays permanent.</p>
+            </div>
+
+            <div class="spk-card">
+              <h2 style="font-size:16px;margin:0 0 4px;color:#173F70">Commercial Licence Plans (Tanzania)</h2>
+              <p style="font-size:12.5px;color:#475569;margin:0 0 6px">Covers the full Government school year + 60 days' grace.</p>
+              ${PLANS.map((p) => `
+                <div class="spk-side-plan">
+                  <div>
+                    <div style="font-weight:800;font-size:14px;color:#0f172a">${p.name}</div>
+                    <div style="font-size:12px;color:#475569">${p.desc}</div>
+                  </div>
+                  <div style="font-weight:800;font-size:14.5px;color:#0D9488">${p.price}</div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+
+      root.querySelectorAll('.spk-tab').forEach((b) => (b.onclick = () => { tab = b.dataset.t; draw(); }));
+      root.querySelectorAll('.spk-pbox').forEach((b) => (b.onclick = () => { selPlan = Number(b.dataset.p); draw(); }));
+
+      const cp = document.getElementById('spk-copy-dev');
+      if (cp) cp.onclick = () => navigator.clipboard.writeText(dev).then(() => { cp.textContent = 'Copied!'; setTimeout(() => (cp.textContent = 'Copy'), 2000); });
+
+      if (tab === 'activate') {
+        document.getElementById('sa-go').onclick = () => {
+          const msg = document.getElementById('sa-msg');
+          const key = document.getElementById('sa-key').value.trim();
+          const name = document.getElementById('sa-name').value.trim();
+          const contact = document.getElementById('sa-contact').value.trim();
+          const role = document.getElementById('sa-role').value;
+          const pass = document.getElementById('sa-pass').value;
+          if (!key) return (msg.innerHTML = '<div class="spk-err">Please paste your Activation Key (SPK-...).</div>');
+          if (!name) return (msg.innerHTML = '<div class="spk-err">Please enter your Full Name.</div>');
+          if (pass.length < 6) return (msg.innerHTML = '<div class="spk-err">Create a password with at least 6 characters.</div>');
+
+          saveAcc({ name, contact, role, pass });
+          applyOfflineKey(key);
+          setTimeout(() => {
+            if (localStorage.getItem('spk_key_v2')) {
+              root.remove();
+            } else {
+              msg.innerHTML = '<div class="spk-err">Invalid key for this Device ID (' + esc(dev) + '). Please check the key and try again.</div>';
+            }
+          }, 250);
+        };
+      } else if (tab === 'buy') {
+        document.getElementById('sb-go').onclick = () => {
+          const msg = document.getElementById('sb-msg');
+          const p = PLANS[selPlan];
+          const name = document.getElementById('sb-name').value.trim();
+          const contact = document.getElementById('sb-contact').value.trim();
+          const role = document.getElementById('sb-role').value;
+          const meth = document.getElementById('sb-meth').value;
+          const ref = document.getElementById('sb-ref').value.trim();
+          if (!name) return (msg.innerHTML = '<div class="spk-err">Enter your Full Name or School name.</div>');
+          if (!ref) return (msg.innerHTML = '<div class="spk-err">Enter your Mobile Money Transaction ID or type "Request invoice".</div>');
+          const waText = `Habari Silas Singili! Order for SpK Numbers Academy:\nPlan: ${p.name} (${p.price})\nName: ${name} (${role})\nContact: ${contact || 'N/A'}\nPayment: ${meth} (Ref: ${ref})\nDevice ID: ${dev}`;
+          msg.innerHTML = '<div class="spk-ok">Opening WhatsApp to send your order & Device ID for instant activation...</div>';
+          window.open('https://wa.me' + encodeURIComponent(waText), '_blank', 'noopener');
+        };
+      } else {
+        document.getElementById('si-go').onclick = () => {
+          const msg = document.getElementById('si-msg');
+          const u = document.getElementById('si-user').value.trim().toLowerCase();
+          const p = document.getElementById('si-pass').value;
+          const saved = getAcc();
+          if (!saved) return (msg.innerHTML = '<div class="spk-err">No Parent/Teacher account found on this device yet. Use Start / Activate first.</div>');
+          if ((u === saved.contact.toLowerCase() || u === saved.name.toLowerCase()) && p === saved.pass) {
+            if (localStorage.getItem('spk_key_v2')) {
+              root.remove();
+              setTimeout(() => {
+                const ptBtn = Array.from(document.querySelectorAll('button')).find((b) => /parent\s*\/\s*teacher/i.test(b.textContent));
+                if (ptBtn) ptBtn.click();
+              }, 200);
+            } else {
+              tab = 'activate';
+              draw();
+            }
+          } else {
+            msg.innerHTML = '<div class="spk-err">Incorrect Name/Phone or Password.</div>';
+          }
+        };
+        document.getElementById('si-rec').onclick = () => {
+          const msg = document.getElementById('si-msg');
+          const saved = getAcc();
+          if (!saved) return (msg.innerHTML = '<div class="spk-err">No account registered on this device yet.</div>');
+          const code = prompt('Enter your Device ID (' + dev + ') to reset your Parent/Teacher password:');
+          if (code && code.toUpperCase().replace(/[^0-9A-Z]/g, '') === dev.replace(/[^0-9A-Z]/g, '')) {
+            const np = prompt('Enter a new password (min 6 characters):');
+            if (np && np.length >= 6) {
+              saved.pass = np;
+              saveAcc(saved);
+              msg.innerHTML = '<div class="spk-ok">Password updated! You can sign in now.</div>';
+            }
+          }
+        };
+      }
+    }
+
+    draw();
+  }
+
+  function bootPortal() {
+    // Show portal whenever the device does not yet have an active key
+    if (!localStorage.getItem('spk_key_v2')) {
+      renderPortal('activate');
+    }
+    // Also allow opening Parent/Teacher Sign-In from inside the app
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (btn && /parent\s*\/\s*teacher/i.test(btn.textContent) && getAcc()) {
+        // Optional password gate before entering Parent / Teacher area
+        if (!sessionStorage.getItem('spk_pt_unlocked')) {
+          e.stopPropagation();
+          e.preventDefault();
+          const saved = getAcc();
+          const pw = prompt('Parent / Teacher Area (' + saved.name + ')\nEnter your password to continue:');
+          if (pw === saved.pass) {
+            sessionStorage.setItem('spk_pt_unlocked', '1');
+            btn.click();
+          } else if (pw !== null) {
+            alert('Incorrect Parent / Teacher password.');
+          }
+        }
+      }
+    }, true);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bootPortal, 350));
+  else setTimeout(bootPortal, 350);
+})();
 </script>
+
 
 </body>
 </html>
