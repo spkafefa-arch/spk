@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!-- SpK Numbers Academy · web edition · version 2026.12.24-1 · https://spkafefa-arch.github.io/spk/
+     Learner Portal + PIN-protected Parent / Teacher / Guardian Portal · offline licence keys · status.json online pause check
+     Designed by Silas Singili | spkafefa@gmail.com | +255 767036304 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -119,9 +122,19 @@ table{background:#fff;border-radius:12px}th{color:#3a4bd6;background:#f3f6ff}
 .cfoot b{font-size:17px;color:#0f172a}.cfoot span{font-size:13px;color:#64748b}
 .cnote{font-size:12px;color:#64748b;margin:14px 0 0}
 @media print{html,body{background:#fff!important;background-image:none!important}body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;left:0;top:0;width:100%;box-shadow:none;margin:0}.noprint{display:none}@page{size:A4 landscape;margin:10mm}}
+.portals{display:grid;gap:16px;margin-top:10px}@media (min-width:900px){.portals{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}}
+.portal{border-radius:24px;padding:16px 18px;border:3px solid}.plearn{background:light-dark(#eef6ff,#1d2450);border-color:#3B82F6}.padult{background:light-dark(#f5efff,#2a1f48);border-color:#8B5CF6}
+.portal .ptag{display:inline-block;margin:0 0 6px;padding:4px 12px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;background:#3B82F6}.padult .ptag{background:#8B5CF6}
+.portal h1,.portal h2{margin:4px 0 6px}.padult ul{margin:6px 0 12px 20px;padding:0}.padult .ok{width:100%;min-height:56px;font-size:18px}
 </style>
 <script>
-(()=>{"use strict";const ze=document.currentScript?document.currentScript.textContent:"",te=(()=>{const n=2n**255n-19n,e=2n**252n+27742317777372353535851937790883648493n,t=(c,s=n)=>(c%=s,c<0n?c+s:c),r=(c,s,i=n)=>{let l=1n;for(c=t(c,i);s>0n;)s&1n&&(l=l*c%i),c=c*c%i,s>>=1n;return l},a=c=>r(c,n-2n),o=t(-121665n*a(121666n)),h=r(2n,(n-1n)/4n),m=(1n<<64n)-1n,O=["428a2f98d728ae22","7137449123ef65cd","b5c0fbcfec4d3b2f","e9b5dba58189dbbc","3956c25bf348b538","59f111f1b605d019","923f82a4af194f9b","ab1c5ed5da6d8118","d807aa98a3030242","12835b0145706fbe","243185be4ee4b28c","550c7dc3d5ffb4e2","72be5d74f27b896f","80deb1fe3b1696b1","9bdc06a725c71235","c19bf174cf692694","e49b69c19ef14ad2","efbe4786384f25e3","0fc19dc68b8cd5b5","240ca1cc77ac9c65","2de92c6f592b0275","4a7484aa6ea6e483","5cb0a9dcbd41fbd4","76f988da831153b5","983e5152ee66dfab","a831c66d2db43210","b00327c898fb213f","bf597fc7beef0ee4","c6e00bf33da88fc2","d5a79147930aa725","06ca6351e003826f","142929670a0e6e70","27b70a8546d22ffc","2e1b21385c26c926","4d2c6dfc5ac42aed","53380d139d95b3df","650a73548baf63de","766a0abb3c77b2a8","81c2c92e47edaee6","92722c851482353b","a2bfe8a14cf10364","a81a664bbc423001","c24b8b70d0f89791","c76c51a30654be30","d192e819d6ef5218","d69906245565a910","f40e35855771202a","106aa07032bbd1b8","19a4c116b8d2d0c8","1e376c085141ab53","2748774cdf8eeb99","34b0bcb5e19b48a8","391c0cb3c5c95a63","4ed8aa4ae3418acb","5b9cca4f7763e373","682e6ff3d6b2b8a3","748f82ee5defb2fc","78a5636f43172f60","84c87814a1f0ab72","8cc702081a6439ec","90befffa23631e28","a4506cebde82bde9","bef9a3f7b2c67915","c67178f2e372532b","ca273eceea26619c","d186b8c721c0c207","eada7dd6cde0eb1e","f57d4f7fee6ed178","06f067aa72176fba","0a637dc5a2c898a6","113f9804bef90dae","1b710b35131c471b","28db77f523047d84","32caab7b40c72493","3c9ebe0a15c9bebc","431d67c49c100d4c","4cc5d4becb3e42b6","597f299cfc657e2a","5fcb6fab3ad6faec","6c44198c4a475817"].map(c=>BigInt("0x"+c)),E=["6a09e667f3bcc908","bb67ae8584caa73b","3c6ef372fe94f82b","a54ff53a5f1d36f1","510e527fade682d1","9b05688c2b3e6c1f","1f83d9abfb41bd6b","5be0cd19137e2179"].map(c=>BigInt("0x"+c)),g=(c,s)=>(c>>BigInt(s)|c<<BigInt(64-s))&m;function $(c){const s=c.length,i=s+17+127>>7<<7,l=new Uint8Array(i);l.set(c),l[s]=128;let b=BigInt(s)*8n;for(let y=0;y<8;y++)l[i-1-y]=Number(b&255n),b>>=8n;const x=E.slice(),u=new Array(80);for(let y=0;y<i;y+=128){for(let d=0;d<16;d++){let S=0n;for(let B=0;B<8;B++)S=S<<8n|BigInt(l[y+d*8+B]);u[d]=S}for(let d=16;d<80;d++){const S=g(u[d-15],1)^g(u[d-15],8)^u[d-15]>>7n,B=g(u[d-2],19)^g(u[d-2],61)^u[d-2]>>6n;u[d]=u[d-16]+S+u[d-7]+B&m}let[v,w,I,U,k,q,D,G]=x;for(let d=0;d<80;d++){const S=g(k,14)^g(k,18)^g(k,41),B=k&q^~k&m&D,Fe=G+S+B+O[d]+u[d]&m,ot=g(v,28)^g(v,34)^g(v,39),st=v&w^v&I^w&I,it=ot+st&m;G=D,D=q,q=k,k=U+Fe&m,U=I,I=w,w=v,v=Fe+it&m}[v,w,I,U,k,q,D,G].forEach((d,S)=>{x[S]=x[S]+d&m})}const A=new Uint8Array(64);return x.forEach((y,v)=>{for(let w=7;w>=0;w--)A[v*8+w]=Number(y&255n),y>>=8n}),A}const N=c=>{let s=0n;for(let i=c.length-1;i>=0;i--)s=s<<8n|BigInt(c[i]);return s},X=c=>{const s=new Uint8Array(32);for(let i=0;i<32;i++)s[i]=Number(c&255n),c>>=8n;return s},_=(c,s)=>{const[i,l,b,x]=c,[u,A,y,v]=s,w=t((l-i)*(A-u)),I=t((l+i)*(A+u)),U=t(2n*x*v*o),k=t(2n*b*y),q=I-w,D=k-U,G=k+U,d=I+w;return[t(q*D),t(G*d),t(D*G),t(q*d)]},W=(c,s)=>{let i=[0n,1n,1n,0n];for(;s>0n;)s&1n&&(i=_(i,c)),c=_(c,c),s>>=1n;return i},Ge=(c,s)=>{const i=t((c*c-1n)*a(o*c*c+1n));let l=r(i,(n+3n)/8n);return t(l*l-i)!==0n&&(l=t(l*h)),t(l*l-i)!==0n?null:((l&1n)!==BigInt(s)&&(l=n-l),l)},me=t(4n*a(5n)),Q=(()=>{const c=Ge(me,0);return[c,me,1n,t(c*me)]})(),Y=c=>{const s=a(c[2]),i=t(c[0]*s),l=t(c[1]*s),b=X(l);return b[31]|=Number(i&1n)<<7,b},je=c=>{const s=Uint8Array.from(c),i=s[31]>>7;s[31]&=127;const l=N(s);if(l>=n)return null;const b=Ge(l,i);return b===null?null:[b,l,1n,t(b*l)]},ee=(...c)=>{const s=new Uint8Array(c.reduce((l,b)=>l+b.length,0));let i=0;for(const l of c)s.set(l,i),i+=l.length;return s},Re=c=>{const s=Uint8Array.from(c.slice(0,32));return s[0]&=248,s[31]&=127,s[31]|=64,N(s)};function at(c){return Y(W(Q,Re($(c))))}function rt(c,s){const i=$(c),l=Re(i),b=Y(W(Q,l)),x=t(N($(ee(i.slice(32),s))),e),u=Y(W(Q,x)),A=t(N($(ee(u,b,s))),e);return ee(u,X(t(x+A*l,e)))}function ct(c,s,i){try{if(i.length!==64||c.length!==32)return!1;const l=je(c),b=je(i.slice(0,32)),x=N(i.slice(32));if(!l||!b||x>=e)return!1;const u=t(N($(ee(i.slice(0,32),c,s))),e),A=Y(W(Q,x)),y=Y(_(b,W(l,u)));return A.every((v,w)=>v===y[w])}catch{return!1}}return{sha512:$,publicKey:at,sign:rt,verify:ct}})(),ne="09e3da74bf1503c31b4f0ceb9214668f9a605089d5eab0eb8085aaa5e7a75333",ge="SIG:c49e5a24e86f5d5d252c44f462235e4b05af7baae38c5ee3973a9efc67cb83ee1e411177f23d76b470d1d92cd84ad9f1fe716c8fbcc291eee824220410bb6801",j={prod:"SPK",name:"SpK Numbers Academy",appkey:"mma_tablet_v1"},We=j.prod==="MMA"?1:0,P=j.prod==="MMA"?"MMA":"SPK",R=j.name||"SpK Numbers Academy",Ye="2026.12.20-2",H=P.toLowerCase(),Z=H+"_key_v2",ye=H+"_device_v2",Ze=H+"_licence_v2",ve=H+"_seen_v2",ae=H+"_lock_v2",F=j.appkey||null,Je=["Individual","Family","Premium Family","Special"],we="Pay by <b>M-Pesa</b> to <b>0767036304</b>, name <b>Silas Singili</b>.",xe="Silas Singili \xB7 M-Pesa, WhatsApp and calls: 0767036304 \xB7 spkafefa@gmail.com",ke=864e5,re=Date.UTC(2026,0,1),M=n=>document.querySelector(n),f=n=>String(n??"").replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e]),p={p:null};window.SPK_PREVIEW=!1;let Se=null;const Pe=()=>Se||(Se=new Promise(n=>{try{const e=indexedDB.open(Ze,1);e.onupgradeneeded=()=>e.result.createObjectStore("kv"),e.onsuccess=()=>n(e.result),e.onerror=()=>n(null)}catch{n(null)}})),$e=async n=>{const e=await Pe();if(e)return new Promise(t=>{try{const r=e.transaction("kv").objectStore("kv").get(n);r.onsuccess=()=>t(r.result),r.onerror=()=>t(void 0)}catch{t(void 0)}})},Ae=async(n,e)=>{const t=await Pe();t&&await new Promise(r=>{try{const a=t.transaction("kv","readwrite");a.objectStore("kv").put(e,n),a.oncomplete=r,a.onerror=r}catch{r()}})},J=n=>{try{return localStorage.getItem(n)}catch{return null}},ce=(n,e)=>{try{localStorage.setItem(n,e)}catch{}},z=async(n,e)=>J(n)||await $e(e),C=async(n,e,t)=>{ce(n,t),await Ae(e,t)},oe="0123456789ABCDEFGHJKMNPQRSTVWXYZ";function Te(n){let e=0,t=0,r="";for(const a of n)for(t=t<<8|a,e+=8;e>=5;)r+=oe[t>>>e-5&31],e-=5;return e>0&&(r+=oe[t<<5-e&31]),r}function Ve(n,e){let t=0,r=0;const a=[];for(const o of n){const h=oe.indexOf(o);if(h<0)return null;r=(r<<5|h)&65535,t+=5,t>=8&&(a.push(r>>>t-8&255),t-=8)}return a.length>=e?Uint8Array.from(a.slice(0,e)):null}const se=n=>Uint8Array.from(n.match(/../g).map(e=>parseInt(e,16))),Le=n=>new TextEncoder().encode(n),Ne=n=>String(n||"").toUpperCase().replace(/[OI]/g,e=>e==="O"?"0":"1").replace(/[^0-9A-Z]/g,""),K=n=>n.slice(0,5)+"-"+n.slice(5),T=n=>new Date(re+n*ke).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});function Xe(n){let e=2166136261,t=1523705862;for(let r=0;r<n.length;r++){const a=n.charCodeAt(r);e=Math.imul(e^a,16777619)>>>0,t=Math.imul(t^a,2246822507)>>>0,t=(t^t>>>13)>>>0}return("0000000"+e.toString(16)).slice(-8)+("0000000"+t.toString(16)).slice(-8)+("0000000"+n.length.toString(16)).slice(-8)}async function Ie(){let n=await z(ye,"dev");if(!n||!/^[0-9A-Z]{10}$/.test(n)){const e=new Uint8Array(7);crypto.getRandomValues(e),n=Te(e).slice(0,10)}return await C(ye,"dev",n),n}async function ie(){const n=Number(await z(ve,"seen"))||0,e=Math.max(Date.now(),n);return e!==n&&await C(ve,"seen",String(e)),e}async function Me(){return Math.floor((await ie()-re)/ke)}function le(n,e){let t=Ne(n);const r=P==="SPK"?"MMA":"SPK";if(t.startsWith(r)&&!t.startsWith(P))return{err:`This key is for the other app (${r==="MMA"?"Mathematics Mastery Academy":"SpK Numbers Academy"}). Ask the seller for a ${R} key.`};t.startsWith(P)&&(t=t.slice(3));const a=Ve(t,89);if(!a||t.length<143)return{err:"The key is incomplete. Copy the whole key from the message and paste it again."};const o=a.slice(0,25),h=a.slice(25,89);if(!ne||!te.verify(se(ne),o,h))return{err:"This key is not valid, or it was changed. Copy it again exactly as the seller sent it.",bad:!0};if(o[0]!==2)return{err:"This key is from another version. Ask the seller for a new key."};if(o[1]!==We)return{err:`This key is for the other app. Ask the seller for a ${R} key.`};const m=Te(o.slice(9,16)).slice(0,10);if(m!==e)return{err:`This key was made for device ${K(m)}. This device is ${K(e)}. Send this device's code to the seller for its own key.`,other:!0};const O=_=>o[_]<<8|o[_+1],E=(o[5]<<24|o[6]<<16|o[7]<<8|o[8])>>>0,g=O(16),$=O(18),N=o[20],X=((o[21]<<24|o[22]<<16|o[23]<<8|o[24])>>>0)*6e4+re;return{p:{lid:P+"-"+String(E).padStart(5,"0"),plan:o[2],catName:Je[o[2]]||"Special",maxL:o[3],maxDev:o[4],dev:e,start:g,end:g+$,last:g+$+N,made:X}}}function Qe(){try{const n=ge.slice(4);if(!/^[0-9a-f]{128}$/.test(n)||/^0+$/.test(n))return!1;const e=ze.split(ge).join("SIG:"+"0".repeat(128)),t=M("#spk-app")?M("#spk-app").textContent:"";return te.verify(se(ne),Le(P+"INT"+Xe(e+t)),se(n))}catch{return!1}}async function et(){if(F)try{const n=JSON.parse(J(F)||"null");return n&&Array.isArray(n.learners)?n.learners.length:0}catch{return 0}try{const n=indexedDB.databases?await indexedDB.databases():[];let e=0;for(const t of n){if(!t.name||/_licence_v2$|firebase/i.test(t.name))continue;const r=await new Promise(a=>{const o=indexedDB.open(t.name);o.onsuccess=()=>a(o.result),o.onerror=()=>a(null),o.onupgradeneeded=()=>{try{o.transaction.abort()}catch{}a(null)}});r&&[...r.objectStoreNames].includes("learners")&&(e=Math.max(e,await new Promise(a=>{try{const o=r.transaction("learners").objectStore("learners").count();o.onsuccess=()=>a(o.result),o.onerror=()=>a(0)}catch{a(0)}}))),r&&r.close()}return e}catch{return 0}}async function de(n){const e=await ie(),t=JSON.stringify({d:e,reason:n});return await C(ae,"lock",t),{d:e,reason:n}}async function Ce(){try{return JSON.parse(await z(ae,"lock")||"null")}catch{return null}}const tt=`.lg{position:fixed;inset:0;z-index:9000;background:#173F70;color:#fff;overflow:auto;font:17px/1.45 system-ui,Arial,sans-serif}
+(()=>{"use strict";const et=document.currentScript?document.currentScript.textContent:"",oe=(()=>{const t=2n**255n-19n,e=2n**252n+27742317777372353535851937790883648493n,n=(c,s=t)=>(c%=s,c<0n?c+s:c),r=(c,s,i=t)=>{let l=1n;for(c=n(c,i);s>0n;)s&1n&&(l=l*c%i),c=c*c%i,s>>=1n;return l},a=c=>r(c,t-2n),o=n(-121665n*a(121666n)),h=r(2n,(t-1n)/4n),d=(1n<<64n)-1n,g=["428a2f98d728ae22","7137449123ef65cd","b5c0fbcfec4d3b2f","e9b5dba58189dbbc","3956c25bf348b538","59f111f1b605d019","923f82a4af194f9b","ab1c5ed5da6d8118","d807aa98a3030242","12835b0145706fbe","243185be4ee4b28c","550c7dc3d5ffb4e2","72be5d74f27b896f","80deb1fe3b1696b1","9bdc06a725c71235","c19bf174cf692694","e49b69c19ef14ad2","efbe4786384f25e3","0fc19dc68b8cd5b5","240ca1cc77ac9c65","2de92c6f592b0275","4a7484aa6ea6e483","5cb0a9dcbd41fbd4","76f988da831153b5","983e5152ee66dfab","a831c66d2db43210","b00327c898fb213f","bf597fc7beef0ee4","c6e00bf33da88fc2","d5a79147930aa725","06ca6351e003826f","142929670a0e6e70","27b70a8546d22ffc","2e1b21385c26c926","4d2c6dfc5ac42aed","53380d139d95b3df","650a73548baf63de","766a0abb3c77b2a8","81c2c92e47edaee6","92722c851482353b","a2bfe8a14cf10364","a81a664bbc423001","c24b8b70d0f89791","c76c51a30654be30","d192e819d6ef5218","d69906245565a910","f40e35855771202a","106aa07032bbd1b8","19a4c116b8d2d0c8","1e376c085141ab53","2748774cdf8eeb99","34b0bcb5e19b48a8","391c0cb3c5c95a63","4ed8aa4ae3418acb","5b9cca4f7763e373","682e6ff3d6b2b8a3","748f82ee5defb2fc","78a5636f43172f60","84c87814a1f0ab72","8cc702081a6439ec","90befffa23631e28","a4506cebde82bde9","bef9a3f7b2c67915","c67178f2e372532b","ca273eceea26619c","d186b8c721c0c207","eada7dd6cde0eb1e","f57d4f7fee6ed178","06f067aa72176fba","0a637dc5a2c898a6","113f9804bef90dae","1b710b35131c471b","28db77f523047d84","32caab7b40c72493","3c9ebe0a15c9bebc","431d67c49c100d4c","4cc5d4becb3e42b6","597f299cfc657e2a","5fcb6fab3ad6faec","6c44198c4a475817"].map(c=>BigInt("0x"+c)),T=["6a09e667f3bcc908","bb67ae8584caa73b","3c6ef372fe94f82b","a54ff53a5f1d36f1","510e527fade682d1","9b05688c2b3e6c1f","1f83d9abfb41bd6b","5be0cd19137e2179"].map(c=>BigInt("0x"+c)),y=(c,s)=>(c>>BigInt(s)|c<<BigInt(64-s))&d;function C(c){const s=c.length,i=s+17+127>>7<<7,l=new Uint8Array(i);l.set(c),l[s]=128;let m=BigInt(s)*8n;for(let k=0;k<8;k++)l[i-1-k]=Number(m&255n),m>>=8n;const x=T.slice(),b=new Array(80);for(let k=0;k<i;k+=128){for(let f=0;f<16;f++){let A=0n;for(let U=0;U<8;U++)A=A<<8n|BigInt(l[k+f*8+U]);b[f]=A}for(let f=16;f<80;f++){const A=y(b[f-15],1)^y(b[f-15],8)^b[f-15]>>7n,U=y(b[f-2],19)^y(b[f-2],61)^b[f-2]>>6n;b[f]=b[f-16]+A+b[f-7]+U&d}let[v,w,E,K,S,B,O,G]=x;for(let f=0;f<80;f++){const A=y(S,14)^y(S,18)^y(S,41),U=S&B^~S&d&O,Qe=G+A+U+g[f]+b[f]&d,mt=y(v,28)^y(v,34)^y(v,39),gt=v&w^v&E^w&E,yt=mt+gt&d;G=O,O=B,B=S,S=K+Qe&d,K=E,E=w,w=v,v=Qe+yt&d}[v,w,E,K,S,B,O,G].forEach((f,A)=>{x[A]=x[A]+f&d})}const M=new Uint8Array(64);return x.forEach((k,v)=>{for(let w=7;w>=0;w--)M[v*8+w]=Number(k&255n),k>>=8n}),M}const D=c=>{let s=0n;for(let i=c.length-1;i>=0;i--)s=s<<8n|BigInt(c[i]);return s},ne=c=>{const s=new Uint8Array(32);for(let i=0;i<32;i++)s[i]=Number(c&255n),c>>=8n;return s},j=(c,s)=>{const[i,l,m,x]=c,[b,M,k,v]=s,w=n((l-i)*(M-b)),E=n((l+i)*(M+b)),K=n(2n*x*v*o),S=n(2n*m*k),B=E-w,O=S-K,G=S+K,f=E+w;return[n(B*O),n(G*f),n(O*G),n(B*f)]},Z=(c,s)=>{let i=[0n,1n,1n,0n];for(;s>0n;)s&1n&&(i=j(i,c)),c=j(c,c),s>>=1n;return i},Je=(c,s)=>{const i=n((c*c-1n)*a(o*c*c+1n));let l=r(i,(t+3n)/8n);return n(l*l-i)!==0n&&(l=n(l*h)),n(l*l-i)!==0n?null:((l&1n)!==BigInt(s)&&(l=t-l),l)},xe=n(4n*a(5n)),ae=(()=>{const c=Je(xe,0);return[c,xe,1n,n(c*xe)]})(),J=c=>{const s=a(c[2]),i=n(c[0]*s),l=n(c[1]*s),m=ne(l);return m[31]|=Number(i&1n)<<7,m},Ve=c=>{const s=Uint8Array.from(c),i=s[31]>>7;s[31]&=127;const l=D(s);if(l>=t)return null;const m=Je(l,i);return m===null?null:[m,l,1n,n(m*l)]},re=(...c)=>{const s=new Uint8Array(c.reduce((l,m)=>l+m.length,0));let i=0;for(const l of c)s.set(l,i),i+=l.length;return s},Xe=c=>{const s=Uint8Array.from(c.slice(0,32));return s[0]&=248,s[31]&=127,s[31]|=64,D(s)};function ft(c){return J(Z(ae,Xe(C(c))))}function ht(c,s){const i=C(c),l=Xe(i),m=J(Z(ae,l)),x=n(D(C(re(i.slice(32),s))),e),b=J(Z(ae,x)),M=n(D(C(re(b,m,s))),e);return re(b,ne(n(x+M*l,e)))}function bt(c,s,i){try{if(i.length!==64||c.length!==32)return!1;const l=Ve(c),m=Ve(i.slice(0,32)),x=D(i.slice(32));if(!l||!m||x>=e)return!1;const b=n(D(C(re(i.slice(0,32),c,s))),e),M=J(Z(ae,x)),k=J(j(m,Z(l,b)));return M.every((v,w)=>v===k[w])}catch{return!1}}return{sha512:C,publicKey:ft,sign:ht,verify:bt}})(),ce="09e3da74bf1503c31b4f0ceb9214668f9a605089d5eab0eb8085aaa5e7a75333",Se="SIG:82d560b46eb5881adf8d96571a2e8f4d4d3ff0845f2ee2eef554ed8042cbaa34f1f000f755ddf85612082b41d177742ce24e08a06e9773b37c6d85b6c22c990b",R={prod:"SPK",name:"SpK Numbers Academy",appkey:"mma_tablet_v1"},tt=R.prod==="MMA"?1:0,$=R.prod==="MMA"?"MMA":"SPK",z=R.name||"SpK Numbers Academy",nt="2026.12.24-1",q=$.toLowerCase(),F=q+"_key_v2",$e=q+"_device_v2",at=q+"_licence_v2",Le=q+"_seen_v2",se=q+"_lock_v2",W=R.appkey||null,rt=["Individual","Family","Premium Family","Special"],Pe="Pay by <b>M-Pesa</b> to <b>0767036304</b>, name <b>Silas Singili</b>.",Te="Silas Singili \xB7 M-Pesa, WhatsApp and calls: 0767036304 \xB7 spkafefa@gmail.com",Ae=864e5,ie=Date.UTC(2026,0,1),H=t=>document.querySelector(t),p=t=>String(t??"").replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e]),u={p:null};window.SPK_PREVIEW=!1;let Ne=null;const Ce=()=>Ne||(Ne=new Promise(t=>{try{const e=indexedDB.open(at,1);e.onupgradeneeded=()=>e.result.createObjectStore("kv"),e.onsuccess=()=>t(e.result),e.onerror=()=>t(null)}catch{t(null)}})),Me=async t=>{const e=await Ce();if(e)return new Promise(n=>{try{const r=e.transaction("kv").objectStore("kv").get(t);r.onsuccess=()=>n(r.result),r.onerror=()=>n(void 0)}catch{n(void 0)}})},Ie=async(t,e)=>{const n=await Ce();n&&await new Promise(r=>{try{const a=n.transaction("kv","readwrite");a.objectStore("kv").put(e,t),a.oncomplete=r,a.onerror=r}catch{r()}})},V=t=>{try{return localStorage.getItem(t)}catch{return null}},le=(t,e)=>{try{localStorage.setItem(t,e)}catch{}},_=async(t,e)=>V(t)||await Me(e),N=async(t,e,n)=>{le(t,n),await Ie(e,n)},de="0123456789ABCDEFGHJKMNPQRSTVWXYZ";function De(t){let e=0,n=0,r="";for(const a of t)for(n=n<<8|a,e+=8;e>=5;)r+=de[n>>>e-5&31],e-=5;return e>0&&(r+=de[n<<5-e&31]),r}function ot(t,e){let n=0,r=0;const a=[];for(const o of t){const h=de.indexOf(o);if(h<0)return null;r=(r<<5|h)&65535,n+=5,n>=8&&(a.push(r>>>n-8&255),n-=8)}return a.length>=e?Uint8Array.from(a.slice(0,e)):null}const pe=t=>Uint8Array.from(t.match(/../g).map(e=>parseInt(e,16))),Ee=t=>new TextEncoder().encode(t),ue=t=>String(t||"").toUpperCase().replace(/[OI]/g,e=>e==="O"?"0":"1").replace(/[^0-9A-Z]/g,""),L=t=>t.slice(0,5)+"-"+t.slice(5),P=t=>new Date(ie+t*Ae).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});function ct(t){let e=2166136261,n=1523705862;for(let r=0;r<t.length;r++){const a=t.charCodeAt(r);e=Math.imul(e^a,16777619)>>>0,n=Math.imul(n^a,2246822507)>>>0,n=(n^n>>>13)>>>0}return("0000000"+e.toString(16)).slice(-8)+("0000000"+n.toString(16)).slice(-8)+("0000000"+t.length.toString(16)).slice(-8)}async function qe(){let t=await _($e,"dev");if(!t||!/^[0-9A-Z]{10}$/.test(t)){const e=new Uint8Array(7);crypto.getRandomValues(e),t=De(e).slice(0,10)}return await N($e,"dev",t),t}async function fe(){const t=Number(await _(Le,"seen"))||0,e=Math.max(Date.now(),t);return e!==t&&await N(Le,"seen",String(e)),e}async function he(){return Math.floor((await fe()-ie)/Ae)}function X(t,e){let n=ue(t);const r=$==="SPK"?"MMA":"SPK";if(n.startsWith(r)&&!n.startsWith($))return{err:`This key is for the other app (${r==="MMA"?"Mathematics Mastery Academy":"SpK Numbers Academy"}). Ask the seller for a ${z} key.`};n.startsWith($)&&(n=n.slice(3));const a=ot(n,89);if(!a||n.length<143)return{err:"The key is incomplete. Copy the whole key from the message and paste it again."};const o=a.slice(0,25),h=a.slice(25,89);if(!ce||!oe.verify(pe(ce),o,h))return{err:"This key is not valid, or it was changed. Copy it again exactly as the seller sent it.",bad:!0};if(o[0]!==2)return{err:"This key is from another version. Ask the seller for a new key."};if(o[1]!==tt)return{err:`This key is for the other app. Ask the seller for a ${z} key.`};const d=De(o.slice(9,16)).slice(0,10);if(d!==e)return{err:`This key was made for device ${L(d)}. This device is ${L(e)}. Send this device's code to the seller for its own key.`,other:!0};const g=j=>o[j]<<8|o[j+1],T=(o[5]<<24|o[6]<<16|o[7]<<8|o[8])>>>0,y=g(16),C=g(18),D=o[20],ne=((o[21]<<24|o[22]<<16|o[23]<<8|o[24])>>>0)*6e4+ie;return{p:{lid:$+"-"+String(T).padStart(5,"0"),plan:o[2],catName:rt[o[2]]||"Special",maxL:o[3],maxDev:o[4],dev:e,start:y,end:y+C,last:y+C+D,made:ne}}}function st(){try{const t=Se.slice(4);if(!/^[0-9a-f]{128}$/.test(t)||/^0+$/.test(t))return!1;const e=et.split(Se).join("SIG:"+"0".repeat(128)),n=H("#spk-app")?H("#spk-app").textContent:"";return oe.verify(pe(ce),Ee($+"INT"+ct(e+n)),pe(t))}catch{return!1}}async function He(){if(W)try{const t=JSON.parse(V(W)||"null");return t&&Array.isArray(t.learners)?t.learners.length:0}catch{return 0}try{const t=indexedDB.databases?await indexedDB.databases():[];let e=0;for(const n of t){if(!n.name||/_licence_v2$|firebase/i.test(n.name))continue;const r=await new Promise(a=>{const o=indexedDB.open(n.name);o.onsuccess=()=>a(o.result),o.onerror=()=>a(null),o.onupgradeneeded=()=>{try{o.transaction.abort()}catch{}a(null)}});r&&[...r.objectStoreNames].includes("learners")&&(e=Math.max(e,await new Promise(a=>{try{const o=r.transaction("learners").objectStore("learners").count();o.onsuccess=()=>a(o.result),o.onerror=()=>a(0)}catch{a(0)}}))),r&&r.close()}return e}catch{return 0}}async function be(t){const e=await fe(),n=JSON.stringify({d:e,reason:t});return await N(se,"lock",n),{d:e,reason:t}}async function Be(){try{return JSON.parse(await _(se,"lock")||"null")}catch{return null}}const Oe=q+"_status_v1",it="https://spkafefa-arch.github.io/spk/",lt=()=>{try{const t=location.hostname;if(/^https?:$/.test(location.protocol)&&(t==="spkafefa-arch.github.io"||t==="localhost"||t==="127.0.0.1"))return new URL("status.json",location.href).href}catch{}return it+"status.json"},Q=t=>String(t||"").toUpperCase().replace(/[^0-9A-Z]/g,"");async function Ue(){try{return JSON.parse(await _(Oe,"status")||"null")}catch{return null}}let Y=null,me=0;function ge(t){return Y||(!t||typeof navigator<"u"&&navigator.onLine===!1?Promise.resolve(null):(Y=(async()=>{try{const e=typeof AbortController<"u"?new AbortController:null,n=setTimeout(()=>e&&e.abort(),9e3),r=await fetch(lt()+"?t="+Date.now(),{cache:"no-store",signal:e?e.signal:void 0});if(clearTimeout(n),!r.ok)return null;const a=await r.json();if(!a||typeof a!="object")return null;const o=(Array.isArray(a.blocked)?a.blocked:[]).map(g=>Q(typeof g=="string"?g:g&&g.id)),h=(Array.isArray(a.blockedDevices)?a.blockedDevices:[]).map(g=>Q(typeof g=="string"?g:g&&g.id)),d={lid:t.lid,blocked:o.includes(Q(t.lid))||h.includes(Q(t.dev)),checked:Date.now(),msg:String(a.message||"").slice(0,400)};return await N(Oe,"status",JSON.stringify(d)),me=Date.now(),d}catch{return null}finally{Y=null}})(),Y))}function _e(t,e){const n=ee(`<div class="card"><h2>Licence paused \xB7 Leseni imesimamishwa</h2>
+      <p>Licence <b>${p(t.lid)}</b> (${p(t.catName)}) has been paused by the seller. Your learners and their progress are safe on this device and will be there when the licence is active again.</p>
+      <p>Leseni hii imesimamishwa na muuzaji. Wanafunzi na maendeleo yao yamehifadhiwa salama kwenye kifaa hiki. Tafadhali wasiliana na Silas Singili ili kuhuisha leseni au kupata msaada.</p>
+      ${e&&e.msg?`<p class="warn">${p(e.msg)}</p>`:""}
+      <p><b>Silas Singili</b><br>\u{1F4E7} <a href="mailto:spkafefa@gmail.com">spkafefa@gmail.com</a><br>\u{1F4DE} <a href="tel:+255767036304">+255 767036304</a> \xB7 <a href="https://wa.me/255767036304?text=${encodeURIComponent("Habari. Leseni yangu "+t.lid+" (kifaa "+L(t.dev)+") imesimamishwa. Naomba msaada.")}" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p class="small">Device / Kifaa: ${p(L(t.dev))}${e&&e.checked?" \xB7 checked "+p(new Date(e.checked).toLocaleString("en-GB")):""}</p>
+      <button id="lg-re">Check again \xB7 Angalia tena</button><p id="lg-m"></p></div>`);n.querySelector("#lg-re").onclick=async()=>{const r=n.querySelector("#lg-m");r.textContent="Checking\u2026";const a=await ge(t);a?a.blocked?r.innerHTML='<span class="err">Still paused. Please contact the seller.</span>':(r.innerHTML='<span class="ok">Active again. Opening\u2026</span>',setTimeout(()=>location.reload(),700)):r.innerHTML='<span class="err">No internet, or the check could not run. Connect and try again.</span>'}}function dt(t){const e=async()=>{if(Date.now()-me<18e5)return;const n=await ge(t);n&&n.blocked&&_e(t,n)};e(),addEventListener("online",()=>{me=0,e()}),document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&e()}),setInterval(e,6*36e5)}const pt=`.lg{position:fixed;inset:0;z-index:9000;background:#173F70;color:#fff;overflow:auto;font:17px/1.45 system-ui,Arial,sans-serif}
   .lg .w{max-width:620px;margin:0 auto;padding:26px 18px}.lg h1{font-size:25px;margin:0 0 6px}.lg h2{font-size:19px;margin:4px 0 8px}
   .lg .card{background:#fff;color:#1f2733;border-radius:14px;padding:18px;margin:14px 0}
   .lg textarea{width:100%;box-sizing:border-box;font:15px/1.4 ui-monospace,Consolas,monospace;padding:12px;border:2px solid #c9d3e0;border-radius:10px;margin:6px 0;height:110px}
@@ -130,21 +143,25 @@ table{background:#fff;border-radius:12px}th{color:#3a4bd6;background:#f3f6ff}
   .lg .err{color:#b3261e;font-weight:700}.lg .ok{color:#1b7a3d;font-weight:700}.lg .small{font-size:14px;color:#dbe6f5}.lg .card .small{color:#555}
   .lg table{border-collapse:collapse;width:100%}.lg th,.lg td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid #e3e8ef;vertical-align:top}
   .lg ol{margin:6px 0 0 20px;padding:0}.lg .warn{background:#fef3c7;color:#78350f;border-radius:10px;padding:10px 12px;font-weight:700}
-  #spk-note{position:fixed;left:8px;right:8px;bottom:8px;z-index:8000;font:600 14px system-ui,Arial;padding:10px 14px;border-radius:10px;background:#78350f;color:#fff;text-align:center}`;function pe(n){let e=M("#spk-gate");return e||(e=document.createElement("div"),e.id="spk-gate",e.className="lg",document.body.appendChild(e)),e.innerHTML=`<div class="w"><h1>${f(R)}</h1>${n}<p class="small">Seller: ${f(xe)}</p></div>`,e}async function L(n,e){const t=await Ie(),r={new:"<p>Welcome! Activate this device once. After that the app works without internet.</p>",renew:`<div class="card"><h2>Licence period ended</h2><p>${f(e)}</p><p>Learners and progress are kept. Renew to continue.</p></div>`,locked:`<div class="card"><h2>Licence revoked on this device</h2><p class="err">${f(e)}</p><p>Learners and progress are kept. Contact the seller with this device code for a new key.</p></div>`,bad:`<div class="card"><p class="err">${f(e)}</p></div>`}[n],a=pe(`${r}
+  #spk-note{position:fixed;left:8px;right:8px;bottom:8px;z-index:8000;font:600 14px system-ui,Arial;padding:10px 14px;border-radius:10px;background:#78350f;color:#fff;text-align:center}`;function ee(t){let e=H("#spk-gate");return e||(e=document.createElement("div"),e.id="spk-gate",e.className="lg",document.body.appendChild(e)),e.innerHTML=`<div class="w"><h1>${p(z)}</h1>${t}<p class="small">Seller: ${p(Te)}</p></div>`,e}async function I(t,e){const n=await qe(),r={new:"<p>Welcome! Activate this device once. After that the app works without internet.</p>",renew:`<div class="card"><h2>Licence period ended</h2><p>${p(e)}</p><p>Learners and progress are kept. Renew to continue.</p></div>`,locked:`<div class="card"><h2>Licence revoked on this device</h2><p class="err">${p(e)}</p><p>Learners and progress are kept. Contact the seller with this device code for a new key.</p></div>`,bad:`<div class="card"><p class="err">${p(e)}</p></div>`}[t],a=ee(`${r}
       <div class="card"><h2>1. Send this device code with your payment</h2>
-        <p><span class="code" id="lg-dev">${f(K(t))}</span> <button class="g" id="lg-copy">Copy</button></p>
-        <ol><li>${we}</li><li>Send the device code and the M-Pesa payment message to <b>0767036304</b> by WhatsApp or SMS.</li></ol><p class="small"><b>Plans:</b> Individual TZS 20,000 (1 device, 1 learner) \xB7 Family TZS 35,000 (2 devices, 2 learners on each) \xB7 Premium Family TZS 60,000 (4 devices, 3 learners on each). One payment covers the Government school year, to the day schools close, plus 60 days' grace. Pay after the June closing and the next school year is included too. Upgrade any time by paying the difference.</p><p class="small"><b>Best value:</b> learners benefit most when they use the app along with the Government school calendar, every week from the first day of term. Stay ahead of the school calendar, or exactly on it.</p></div>
-      <div class="card"><h2>2. Paste your activation key</h2><p class="small">The seller sends a key that starts with ${P}-. It works on this device only, for the paid period (the school year).</p>
-        <textarea id="lg-key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${P}-\u2026"></textarea>
-        <button id="lg-act">Activate</button><p id="lg-m"></p></div>`);a.querySelector("#lg-copy").onclick=()=>{const o=`${R} device code: ${K(t)}`;(navigator.clipboard?navigator.clipboard.writeText(o):Promise.reject()).then(()=>{a.querySelector("#lg-copy").textContent="Copied"},()=>{a.querySelector("#lg-copy").textContent="Write it down"})},a.querySelector("#lg-act").onclick=async()=>{const o=a.querySelector("#lg-m"),h=Ne(a.querySelector("#lg-key").value),m=le(h,t);if(m.err){o.innerHTML=`<span class="err">${f(m.err)}</span>`;return}const O=await Me(),E=await Ce();if(E&&m.p.made+6e4<=E.d){o.innerHTML='<span class="err">This key was made before the licence was revoked on this device. Ask the seller for a new key.</span>';return}if(O>m.p.last){o.innerHTML=`<span class="err">This key's period ended on ${f(T(m.p.end))}. Ask the seller to renew.</span>`;return}await C(Z,"key",h),E&&await C(ae,"lock",""),o.innerHTML='<span class="ok">Activated.</span>',Ee()}}async function Ee(){if(!window.BigInt){pe('<div class="card"><p class="err">This browser is too old. Open the app in a recent Google Chrome.</p></div>');return}const n=await Ie(),e=await Me();if(!Qe())return await de("The app file was changed. Only the original file from the seller can be used."),L("locked","The app file was changed. Use the original file from the seller.");const t=await Ce(),r=await z(Z,"key");if(!r)return t?L("locked",t.reason):L("new");const a=le(r,n);if(a.err){if(a.bad||a.other){const h=await de("The saved licence key was changed or copied from another device.");return L("locked",h.reason)}return L("bad",a.err)}if(t&&a.p.made+6e4<=t.d)return L("locked",t.reason);const o=await et();if(a.p.maxL&&o>a.p.maxL){const h=await de(`This device holds ${o} learner profiles but the licence allows ${a.p.maxL}. Learners were added outside the app.`);return L("locked",h.reason)}if(e>a.p.last)return L("renew",`Licence ${a.p.lid} was paid until ${T(a.p.end)}; the ${a.p.last-a.p.end}-day grace period ended on ${T(a.p.last)}.`);J(Z)||ce(Z,r),p.p=a.p,p.today=e,nt(),e>a.p.end?qe(`Licence period ended on ${T(a.p.end)}. Grace period: ${a.p.last-e+1} day(s) left. Renew by M-Pesa to 0767036304 (Silas Singili).`):a.p.end-e<=30&&qe(`Licence ends on ${T(a.p.end)} (${a.p.end-e} day(s) left). Renew by M-Pesa to 0767036304 (Silas Singili).`),setInterval(()=>ie(),6e5)}function qe(n){const e=document.createElement("div");e.id="spk-note",e.textContent=n,document.body.appendChild(e),setTimeout(()=>e.remove(),15e3)}let De=!1;async function nt(){if(De)return;De=!0;const n=M("#spk-gate");if(n&&n.remove(),F&&!J(F)){const r=await $e("appdata");r&&ce(F,r)}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}const e=M("#spk-app"),t=document.createElement("script");j.module&&(t.type="module"),t.textContent=e.textContent,document.body.appendChild(t)}const fe=H+"_pin_v2",Be="1234",He=n=>Array.from(te.sha512(Le(P+":pin:"+n)).slice(0,16)).map(e=>e.toString(16).padStart(2,"0")).join("");let V=0;function ue(n,e,t){let r=M("#spk-pin");r&&r.remove(),r=document.createElement("div"),r.id="spk-pin",r.className="lg",r.innerHTML=`<div class="w"><div class="card"><h2>${f(n)}</h2>${e}<p id="pm"></p></div></div>`,document.body.appendChild(r),t(r);const a=r.querySelector("input");return a&&a.focus(),r}const he=(n,e)=>`<input id="${n}" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="${e}" style="font:700 26px/1.2 ui-monospace,Consolas,monospace;letter-spacing:6px;width:100%;box-sizing:border-box;padding:10px;border:2px solid #c9d3e0;border-radius:10px;margin:6px 0">`;function Ke(n,e){ue("Choose your own Parent / Teacher PIN",`<p>The starting PIN 1234 must be changed before the Parent / Teacher area opens. Choose 4 to 8 digits that children do not know.</p>
-      ${he("np1","New PIN")}${he("np2","Repeat PIN")}<button id="pok">Save PIN</button>${e?'<button class="g" id="pno">Cancel</button>':""}`,t=>{const r=t.querySelector("#pm");t.querySelector("#pok").onclick=()=>{const o=t.querySelector("#np1").value.trim(),h=t.querySelector("#np2").value.trim();if(!/^\d{4,8}$/.test(o)){r.innerHTML='<span class="err">Use 4 to 8 digits.</span>';return}if(o===Be||/^(\d)\1+$/.test(o)||"0123456789".includes(o)||"9876543210".includes(o)){r.innerHTML='<span class="err">Choose a PIN that is harder to guess (not 1234, not 1111, not 4321).</span>';return}if(o!==h){r.innerHTML='<span class="err">The two PINs are different.</span>';return}t.remove(),n(o)};const a=t.querySelector("#pno");a&&(a.onclick=()=>{t.remove(),e()})})}function Oe(n){ue("Forgot the PIN?",`<p>Paste this device's activation key (from the seller's WhatsApp message). The PIN goes back to 1234 and must then be changed.</p>
-      <textarea id="fk" spellcheck="false"></textarea><button id="pok">Reset PIN</button><button class="g" id="pno">Cancel</button>`,e=>{e.querySelector("#pno").onclick=()=>e.remove(),e.querySelector("#pok").onclick=async()=>{const t=le(e.querySelector("#fk").value,p.p?p.p.dev:""),r=e.querySelector("#pm");if(t.err||!p.p||t.p.lid!==p.p.lid){r.innerHTML=`<span class="err">${f(t.err||"This key is for another licence.")}</span>`;return}e.remove(),n()}})}async function _e(n){if(Date.now()<V)return n();const e=await z(fe,"pin");ue("Parent / Teacher PIN",`<p>${e?"Enter your PIN.":"Enter the starting PIN <b>1234</b>. You will then choose your own PIN."}</p>${he("pi","PIN")}
-      <button id="pok">Open</button><button class="g" id="pno">Cancel</button><button class="g" id="pfg">Forgot PIN</button>`,t=>{const r=t.querySelector("#pm"),a=async()=>{const o=t.querySelector("#pi").value.trim();if(e?He(o)!==e:o!==Be){r.innerHTML='<span class="err">That PIN is not correct.</span>',t.querySelector("#pi").value="";return}if(t.remove(),!e)return Ke(async h=>{await C(fe,"pin",He(h)),V=Date.now()+5*6e4,n()},()=>{});V=Date.now()+5*6e4,n()};t.querySelector("#pok").onclick=a,t.querySelector("#pi").onkeydown=o=>{o.key==="Enter"&&a()},t.querySelector("#pno").onclick=()=>t.remove(),t.querySelector("#pfg").onclick=()=>{t.remove(),Oe(async()=>{await C(fe,"pin",""),_e(n)})}})}const be={get preview(){return!1},askPin(n){_e(n)},changePin(n,e){Ke(n,e)},forgotPin(n){p.p&&Oe(n)},lockAdult(){V=0},mirror(n){Ae("appdata",n)},maxLearners(){return p.p?p.p.maxL:0},info(){return p.p?{lid:p.p.lid,cat:p.p.plan,catName:p.p.catName,pur:"",dev:K(p.p.dev),maxDev:p.p.maxDev,maxL:p.p.maxL,mode:"key"}:null},canAddLearner(n){const e=p.p?p.p.maxL:0;return!!p.p&&(!e||n<e)},limitMsg(){return`This ${p.p?p.p.catName:""} licence allows ${p.p?p.p.maxL:0} learner profile(s) on this device. Existing learners are kept. To add more, ask the seller to upgrade: ${xe}.`},panel(n,e){const t=p.p;if(!t){n.innerHTML="<p>No licence.</p>";return}const r=p.today>t.end?`<span class="warn">Grace period until ${f(T(t.last))}</span>`:"Active";n.innerHTML=`<h2>Licence</h2><table>
-        <tr><th>App</th><td>${f(R)}</td></tr><tr><th>Licence</th><td>${f(t.catName)} \xB7 ${f(t.lid)}</td></tr>
-        <tr><th>Status</th><td>${r}</td></tr><tr><th>Paid period</th><td>${f(T(t.start))} to ${f(T(t.end))}</td></tr>
-        <tr><th>This device</th><td>${f(K(t.dev))}</td></tr><tr><th>Devices on this licence</th><td>${f(t.maxDev)}</td></tr>
-        <tr><th>Learner profiles</th><td>${e==null?"up to "+f(t.maxL):f(e)+" of "+f(t.maxL)}</td></tr><tr><th>App version</th><td>${f(Ye)}</td></tr></table>
-        <p class="small">To renew, add a device or add learners: ${we} Then send your licence number ${f(t.lid)} to 0767036304.</p>`},modal(n){let e=M("#spk-modal");e&&e.remove(),e=document.createElement("div"),e.id="spk-modal",e.className="lg",e.innerHTML='<div class="w"><div class="card"><div id="spk-mb"></div><p><button class="g" id="spk-mx">Close</button></p></div></div>',document.body.appendChild(e),be.panel(e.querySelector("#spk-mb"),n),e.querySelector("#spk-mx").onclick=()=>e.remove()}};Object.freeze(be),Object.defineProperty(window,"SPKLIC",{value:be,writable:!1,configurable:!1});function Ue(){const n=document.createElement("style");n.textContent=tt,document.head.appendChild(n),Ee().catch(e=>pe(`<div class="card"><p class="err">The licence check could not run: ${f(e&&e.message)}</p></div>`))}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",Ue):Ue()})();
+        <p><span class="code" id="lg-dev">${p(L(n))}</span> <button class="g" id="lg-copy">Copy</button></p>
+        <ol><li>${Pe}</li><li>Send the device code and the M-Pesa payment message to <b>0767036304</b> by WhatsApp or SMS.</li></ol><p class="small"><b>Plans:</b> Individual TZS 20,000 (1 device, 1 learner) \xB7 Family TZS 35,000 (2 devices, 2 learners on each) \xB7 Premium Family TZS 60,000 (4 devices, 3 learners on each). One payment covers the Government school year, to the day schools close, plus 60 days' grace. Pay after the June closing and the next school year is included too. Upgrade any time by paying the difference.</p><p class="small"><b>Best value:</b> learners benefit most when they use the app along with the Government school calendar, every week from the first day of term. Stay ahead of the school calendar, or exactly on it.</p></div>
+      <div class="card"><h2>2. Paste your activation key</h2><p class="small">The seller sends a key that starts with ${$}-. It works on this device only, for the paid period (the school year).</p>
+        <textarea id="lg-key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${$}-\u2026"></textarea>
+        <button id="lg-act">Activate</button><p id="lg-m"></p></div>`);a.querySelector("#lg-copy").onclick=()=>{const o=`${z} device code: ${L(n)}`;(navigator.clipboard?navigator.clipboard.writeText(o):Promise.reject()).then(()=>{a.querySelector("#lg-copy").textContent="Copied"},()=>{a.querySelector("#lg-copy").textContent="Write it down"})},a.querySelector("#lg-act").onclick=async()=>{const o=a.querySelector("#lg-m"),h=ue(a.querySelector("#lg-key").value),d=X(h,n);if(d.err){o.innerHTML=`<span class="err">${p(d.err)}</span>`;return}const g=await he(),T=await Be();if(T&&d.p.made+6e4<=T.d){o.innerHTML='<span class="err">This key was made before the licence was revoked on this device. Ask the seller for a new key.</span>';return}if(g>d.p.last){o.innerHTML=`<span class="err">This key's period ended on ${p(P(d.p.end))}. Ask the seller to renew.</span>`;return}await N(F,"key",h),T&&await N(se,"lock",""),o.innerHTML='<span class="ok">Activated.</span>',je()}}async function je(){if(!window.BigInt){ee('<div class="card"><p class="err">This browser is too old. Open the app in a recent Google Chrome.</p></div>');return}const t=await qe(),e=await he();if(!st())return await be("The app file was changed. Only the original file from the seller can be used."),I("locked","The app file was changed. Use the original file from the seller.");const n=await Be(),r=await _(F,"key");if(!r)return n?I("locked",n.reason):I("new");const a=X(r,t);if(a.err){if(a.bad||a.other){const d=await be("The saved licence key was changed or copied from another device.");return I("locked",d.reason)}return I("bad",a.err)}if(n&&a.p.made+6e4<=n.d)return I("locked",n.reason);const o=await He();if(a.p.maxL&&o>a.p.maxL){const d=await be(`This device holds ${o} learner profiles but the licence allows ${a.p.maxL}. Learners were added outside the app.`);return I("locked",d.reason)}if(e>a.p.last)return I("renew",`Licence ${a.p.lid} was paid until ${P(a.p.end)}; the ${a.p.last-a.p.end}-day grace period ended on ${P(a.p.last)}.`);V(F)||le(F,r);const h=await Ue();if(h&&h.blocked&&h.lid===a.p.lid){u.p=a.p,_e(a.p,h);const d=await ge(a.p);d&&!d.blocked&&location.reload();return}u.p=a.p,u.today=e,ut(),dt(a.p),e>a.p.end?Ke(`Licence period ended on ${P(a.p.end)}. Grace period: ${a.p.last-e+1} day(s) left. Renew by M-Pesa to 0767036304 (Silas Singili).`):a.p.end-e<=30&&Ke(`Licence ends on ${P(a.p.end)} (${a.p.end-e} day(s) left). Renew by M-Pesa to 0767036304 (Silas Singili).`),setInterval(()=>fe(),6e5)}function Ke(t){const e=document.createElement("div");e.id="spk-note",e.textContent=t,document.body.appendChild(e),setTimeout(()=>e.remove(),15e3)}let Ge=!1;async function ut(){if(Ge)return;Ge=!0;const t=H("#spk-gate");if(t&&t.remove(),W&&!V(W)){const r=await Me("appdata");r&&le(W,r)}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}const e=H("#spk-app"),n=document.createElement("script");R.module&&(n.type="module"),n.textContent=e.textContent,document.body.appendChild(n)}const ye=q+"_pin_v2",Re="1234",ze=t=>Array.from(oe.sha512(Ee($+":pin:"+t)).slice(0,16)).map(e=>e.toString(16).padStart(2,"0")).join("");let te=0;function ke(t,e,n){let r=H("#spk-pin");r&&r.remove(),r=document.createElement("div"),r.id="spk-pin",r.className="lg",r.innerHTML=`<div class="w"><div class="card"><h2>${p(t)}</h2>${e}<p id="pm"></p></div></div>`,document.body.appendChild(r),n(r);const a=r.querySelector("input");return a&&a.focus(),r}const ve=(t,e)=>`<input id="${t}" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="${e}" style="font:700 26px/1.2 ui-monospace,Consolas,monospace;letter-spacing:6px;width:100%;box-sizing:border-box;padding:10px;border:2px solid #c9d3e0;border-radius:10px;margin:6px 0">`;function Fe(t,e){ke("Choose your own Parent / Teacher PIN",`<p>The starting PIN 1234 must be changed before the Parent / Teacher area opens. Choose 4 to 8 digits that children do not know.</p>
+      ${ve("np1","New PIN")}${ve("np2","Repeat PIN")}<button id="pok">Save PIN</button>${e?'<button class="g" id="pno">Cancel</button>':""}`,n=>{const r=n.querySelector("#pm");n.querySelector("#pok").onclick=()=>{const o=n.querySelector("#np1").value.trim(),h=n.querySelector("#np2").value.trim();if(!/^\d{4,8}$/.test(o)){r.innerHTML='<span class="err">Use 4 to 8 digits.</span>';return}if(o===Re||/^(\d)\1+$/.test(o)||"0123456789".includes(o)||"9876543210".includes(o)){r.innerHTML='<span class="err">Choose a PIN that is harder to guess (not 1234, not 1111, not 4321).</span>';return}if(o!==h){r.innerHTML='<span class="err">The two PINs are different.</span>';return}n.remove(),t(o)};const a=n.querySelector("#pno");a&&(a.onclick=()=>{n.remove(),e()})})}function We(t){ke("Forgot the PIN?",`<p>Paste this device's activation key (from the seller's WhatsApp message). The PIN goes back to 1234 and must then be changed.</p>
+      <textarea id="fk" spellcheck="false"></textarea><button id="pok">Reset PIN</button><button class="g" id="pno">Cancel</button>`,e=>{e.querySelector("#pno").onclick=()=>e.remove(),e.querySelector("#pok").onclick=async()=>{const n=X(e.querySelector("#fk").value,u.p?u.p.dev:""),r=e.querySelector("#pm");if(n.err||!u.p||n.p.lid!==u.p.lid){r.innerHTML=`<span class="err">${p(n.err||"This key is for another licence.")}</span>`;return}e.remove(),t()}})}async function Ye(t){if(Date.now()<te)return t();const e=await _(ye,"pin");ke("Parent / Teacher PIN",`<p>${e?"Enter your PIN.":"Enter the starting PIN <b>1234</b>. You will then choose your own PIN."}</p>${ve("pi","PIN")}
+      <button id="pok">Open</button><button class="g" id="pno">Cancel</button><button class="g" id="pfg">Forgot PIN</button>`,n=>{const r=n.querySelector("#pm"),a=async()=>{const o=n.querySelector("#pi").value.trim();if(e?ze(o)!==e:o!==Re){r.innerHTML='<span class="err">That PIN is not correct.</span>',n.querySelector("#pi").value="";return}if(n.remove(),!e)return Fe(async h=>{await N(ye,"pin",ze(h)),te=Date.now()+5*6e4,t()},()=>{});te=Date.now()+5*6e4,t()};n.querySelector("#pok").onclick=a,n.querySelector("#pi").onkeydown=o=>{o.key==="Enter"&&a()},n.querySelector("#pno").onclick=()=>n.remove(),n.querySelector("#pfg").onclick=()=>{n.remove(),We(async()=>{await N(ye,"pin",""),Ye(t)})}})}const we={get preview(){return!1},askPin(t){Ye(t)},changePin(t,e){Fe(t,e)},forgotPin(t){u.p&&We(t)},lockAdult(){te=0},mirror(t){Ie("appdata",t)},maxLearners(){return u.p?u.p.maxL:0},info(){return u.p?{lid:u.p.lid,cat:u.p.plan,catName:u.p.catName,pur:"",dev:L(u.p.dev),maxDev:u.p.maxDev,maxL:u.p.maxL,mode:"key"}:null},canAddLearner(t){const e=u.p?u.p.maxL:0;return!!u.p&&(!e||t<e)},limitMsg(){return`This ${u.p?u.p.catName:""} licence allows ${u.p?u.p.maxL:0} learner profile(s) on this device. Existing learners are kept. To add more, ask the seller to upgrade: ${Te}.`},panel(t,e){const n=u.p;if(!n){t.innerHTML="<p>No licence.</p>";return}const r=u.today>n.end?`<span class="warn">Grace period until ${p(P(n.last))}</span>`:"Active";t.innerHTML=`<h2>Licence</h2><table>
+        <tr><th>App</th><td>${p(z)}</td></tr><tr><th>Licence</th><td>${p(n.catName)} \xB7 ${p(n.lid)}</td></tr>
+        <tr><th>Status</th><td>${r}</td></tr><tr><th>Paid period</th><td>${p(P(n.start))} to ${p(P(n.end))}</td></tr>
+        <tr><th>This device</th><td>${p(L(n.dev))}</td></tr><tr><th>Devices on this licence</th><td>${p(n.maxDev)}</td></tr>
+        <tr><th>Learner profiles</th><td>${e==null?"up to "+p(n.maxL):p(e)+" of "+p(n.maxL)}</td></tr><tr><th>Online check</th><td id="lg-st">\u2026</td></tr><tr><th>App version</th><td>${p(nt)}</td></tr></table>
+        <p class="small">To renew, add a device or add learners: ${Pe} Then send your licence number ${p(n.lid)} and this device code ${p(L(n.dev))} to 0767036304.</p>
+        <h2 style="margin-top:14px">Enter a new activation key (renewal or upgrade)</h2>
+        <p class="small">Paste the new key from the seller's message. It must be made for this device (${p(L(n.dev))}). Learners and progress are kept.</p>
+        <textarea id="lg-nk" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${$}-\u2026" style="width:100%;box-sizing:border-box;font:15px/1.4 ui-monospace,Consolas,monospace;padding:12px;border:2px solid #c9d3e0;border-radius:10px;height:96px"></textarea>
+        <p><button id="lg-nka" style="font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:10px;background:#0D9488;color:#fff;cursor:pointer">Save new key</button></p><p id="lg-nkm"></p>`;const a=t.querySelector("#lg-st");Ue().then(o=>{a&&(a.textContent=o&&o.lid===n.lid?(o.blocked?"Paused by the seller":"Active")+" \xB7 last verified "+new Date(o.checked).toLocaleString("en-GB"):"Not checked yet (needs internet once)")}),t.querySelector("#lg-nka").onclick=async()=>{const o=t.querySelector("#lg-nkm"),h=ue(t.querySelector("#lg-nk").value),d=X(h,n.dev);if(d.err){o.innerHTML=`<span class="err">${p(d.err)}</span>`;return}if(await he()>d.p.last){o.innerHTML=`<span class="err">This key's period ended on ${p(P(d.p.end))}.</span>`;return}if(d.p.made<n.made){o.innerHTML='<span class="err">This key is older than the one in use. Paste the newest key from the seller.</span>';return}const T=await He();if(d.p.maxL&&T>d.p.maxL){o.innerHTML=`<span class="err">This key allows ${p(d.p.maxL)} learner profile(s) but this device has ${p(T)}. Ask the seller for the right plan.</span>`;return}await N(F,"key",h),o.innerHTML=`<span class="ok">Saved: ${p(d.p.catName)} \xB7 ${p(d.p.lid)}, paid to ${p(P(d.p.end))}. Restarting\u2026</span>`,setTimeout(()=>location.reload(),1200)}},modal(t){let e=H("#spk-modal");e&&e.remove(),e=document.createElement("div"),e.id="spk-modal",e.className="lg",e.innerHTML='<div class="w"><div class="card"><div id="spk-mb"></div><p><button class="g" id="spk-mx">Close</button></p></div></div>',document.body.appendChild(e),we.panel(e.querySelector("#spk-mb"),t),e.querySelector("#spk-mx").onclick=()=>e.remove()}};Object.freeze(we),Object.defineProperty(window,"SPKLIC",{value:we,writable:!1,configurable:!1});function Ze(){const t=document.createElement("style");t.textContent=pt,document.head.appendChild(t),je().catch(e=>ee(`<div class="card"><p class="err">The licence check could not run: ${p(e&&e.message)}</p></div>`))}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",Ze):Ze()})();
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3B4BD8">
@@ -175,7 +192,7 @@ footer.credit{text-align:center;padding:18px 16px 28px;font-size:14px;color:var(
 <span class="by">Designed by Silas Singili | <a href="mailto:spkafefa@gmail.com">spkafefa@gmail.com</a> | <a href="tel:+255767036304" style="white-space:nowrap">+255 767036304</a></span></header>
 <div id="banner" hidden></div>
 <main id="app"><p>Loading SpK Numbers Academy…</p></main>
-<footer class="credit">SpK Numbers Academy · Master Numbers, Build Speed, Have Fun! · Designed by <b>Silas Singili</b> | spkafefa@gmail.com | +255 767036304</footer>
+<footer class="credit">SpK Numbers Academy · Master Numbers, Build Speed, Have Fun! · Designed by <b>Silas Singili</b> | <a href="mailto:spkafefa@gmail.com">spkafefa@gmail.com</a> | <a href="tel:+255767036304" style="white-space:nowrap">+255 767036304</a></footer>
 <div id="dlg" hidden></div>
 <div id="turn" role="alert"><div><b>📱 Please turn your phone upright</b><span>SpK Numbers Academy fits best this way.</span></div></div>
 <style>
@@ -1858,11 +1875,14 @@ const bar = (v, max) => `<span class="bar"><i style="width:${Math.round(Math.min
 const VIEWS = {
   who() {
     const ls = [...S.learners].sort((a, b) => a.name.localeCompare(b.name));
-    app.innerHTML = `<section class="who"><div class="welcome"><p class="wt">Welcome to SpK Numbers Academy</p><p class="tag">Master Numbers, Build Speed, Have Fun!</p></div><h1>Who is learning today?</h1>
+    app.innerHTML = `<section class="who"><div class="welcome"><p class="wt">Welcome to SpK Numbers Academy</p><p class="tag">Master Numbers, Build Speed, Have Fun!</p></div>
+      <div class="portals"><div class="portal plearn"><p class="ptag" data-notr>🎒 Learner Portal · Lango la Mwanafunzi</p><h1>Who is learning today?</h1><p class="small">Practice, the Speed & Accuracy trainer, mental maths tricks and games.</p>
       <div class="cards">${ls.map(l => `<button class="lcard" data-pick="${esc(l.id)}"><b>${esc(l.name)}</b><span>Standard ${esc(l.cls)} · ${esc(l.path)} curriculum</span><span data-notr>${l.lang === 'sw' ? 'Kiswahili' : 'English Medium'}</span><span>${l.path === 'New' ? tpCount(l) : l.day <= 14 ? 'Day ' + l.day + ' of 14' : 'Continuation plan'}${l.open ? ' · unfinished activity' : ''}</span></button>`).join('')}
       <button class="lcard add" data-go="register"><b>+ New learner</b><span>Create a profile</span></button></div>
-      <p class="small">Each learner has a separate record on this tablet. Learners are never compared with each other.</p>
-      <button class="ghost" data-go="parent">Parent / teacher</button></section>`;
+      <p class="small">Each learner has a separate record on this tablet. Learners are never compared with each other.</p></div>
+      <div class="portal padult"><p class="ptag" data-notr>🔒 Parent / Teacher / Guardian Portal · Lango la Mzazi / Mwalimu</p><h2>For adults only (PIN)</h2>
+      <ul class="small"><li>Learner progress reports and group report</li><li>Licence status and new activation keys (renewal or upgrade)</li><li>Backup: export and import</li><li>Settings and PIN</li></ul>
+      <button class="ok" data-go="parent">Open the Parent / Teacher Portal</button></div></div></section>`;
   },
   register() {
     app.innerHTML = `<section class="form"><h1>New learner</h1>
@@ -2910,15 +2930,32 @@ button{font-size:20px;font-weight:600}input,select,textarea{font-size:20px}
 <div id="ios-add" data-notr hidden style="position:fixed;inset:0;z-index:99999;background:#1E2A78;color:#fff;font-family:Nunito,Arial,sans-serif;overflow:auto">
 <div style="max-width:560px;margin:0 auto;padding:28px 22px 40px">
 <img src="icon-180.png" alt="" style="width:84px;height:84px;border-radius:20px;display:block;margin-bottom:14px">
-<h1 style="font-size:28px;line-height:1.2;margin:0 0 10px">Weka SpK kwenye Home Screen kwanza</h1>
+<h1 style="font-size:28px;line-height:1.2;margin:0 0 4px">Weka SpK kwenye Home Screen kwanza</h1><p style="font-size:20px;font-weight:800;margin:0 0 12px;color:#F5C542">Add SpK to Home Screen first</p>
 <p style="font-size:18px;line-height:1.45;margin:0 0 18px;color:#dbe3ff">Kwenye iPhone na iPad, SpK inafanya kazi kama app pale tu inapofunguliwa kutoka Home Screen. Usiwashe hapa kwenye Safari: ufunguo utakaowasha hapa hautafanya kazi kwenye app ya Home Screen.</p>
 <ol id="ios-steps" style="font-size:19px;line-height:1.5;padding-left:24px;margin:0 0 18px"></ol>
-<p style="font-size:17px;line-height:1.45;color:#F5C542;margin:0 0 22px"><b>English:</b> on iPhone and iPad, tap Share, then “Add to Home Screen”, then open SpK from the Home Screen and activate it there.</p>
-<button id="ios-anyway" style="background:transparent;color:#dbe3ff;border:1px solid #8ea0ff;border-radius:12px;padding:10px 14px;font-size:15px">Endelea hapa hata hivyo (si vizuri)</button>
+<p style="font-size:17px;line-height:1.45;color:#F5C542;margin:0 0 22px"><b>English:</b> on iPhone and iPad, tap Share, then “Add to Home Screen”, then open SpK from the Home Screen and activate your key there. Safari and the Home Screen app keep <b>separate</b> storage: a key activated here in Safari will not be in the Home Screen app.</p>
+<button id="ios-anyway" style="background:transparent;color:#dbe3ff;border:1px solid #8ea0ff;border-radius:12px;padding:10px 14px;font-size:15px">Endelea hapa hata hivyo · Continue here anyway</button>
 </div></div>
 <script>
 (function () {
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    var hadSW = !!navigator.serviceWorker.controller, reloading = false;
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      var check = function () { reg.update().catch(function () {}); };
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+      setInterval(check, 30 * 60 * 1000);
+    }).catch(function () {});
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadSW || reloading) { hadSW = true; return; } reloading = true;
+      var t = document.createElement('div'); t.id = 'spk-upd'; t.setAttribute('data-notr', '');
+      t.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99998;background:#3B4BD8;color:#fff;font:700 15px Nunito,Arial,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+      t.textContent = 'New version available — Reloading… · Toleo jipya — linapakia…'; document.body.appendChild(t);
+      // reload only on a safe screen, so a learner's quiz is never cut short (answers are saved as they go)
+      var safe = function () { var v = document.body.dataset.view; return !v || /^(who|home|register|panel|progress|topics|badges|certs)$/.test(v) || document.getElementById('spk-gate'); };
+      var go = function () { if (safe()) location.reload(); else setTimeout(go, 2000); };
+      setTimeout(go, 1500);
+    });
+  }
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
@@ -2937,458 +2974,5 @@ button{font-size:20px;font-weight:600}input,select,textarea{font-size:20px}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
-  <script>
-(function () {
-  const LOCK_KEY = 'spk_remote_lock_v1';
-  const SEEN_NET_KEY = 'spk_last_net_v1';
-  const MAX_OFFLINE_DAYS = 30;
-  const norm = (s) => String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
-
-  function idbSet(k, v) {
-    try {
-      const req = indexedDB.open('spk_licence_v2', 1);
-      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
-      req.onsuccess = () => {
-        try {
-          const tx = req.result.transaction('kv', 'readwrite');
-          tx.objectStore('kv').put(v, k);
-        } catch (e) {}
-      };
-    } catch (e) {}
-  }
-
-  function idbGet(k) {
-    return new Promise((res) => {
-      try {
-        const req = indexedDB.open('spk_licence_v2', 1);
-        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
-        req.onsuccess = () => {
-          try {
-            const tx = req.result.transaction('kv', 'readonly');
-            const g = tx.objectStore('kv').get(k);
-            g.onsuccess = () => res(g.result || null);
-            g.onerror = () => res(null);
-          } catch (e) { res(null); }
-        };
-        req.onerror = () => res(null);
-      } catch (e) { res(null); }
-    });
-  }
-
-  function showLockOverlay(title, msg, showRetry) {
-    let box = document.getElementById('spk-remote-gate');
-    if (!box) {
-      box = document.createElement('div');
-      box.id = 'spk-remote-gate';
-      box.style.cssText = 'position:fixed;inset:0;z-index:99998;background:#173F70;color:#fff;overflow:auto;font:17px/1.45 system-ui,Arial,sans-serif;padding:26px 18px';
-      document.body.appendChild(box);
-    }
-    const info = window.SPKLIC && SPKLIC.info ? SPKLIC.info() : null;
-    const lid = info ? info.lid : '';
-    const dev = info ? info.dev : (localStorage.getItem('spk_device_v2') || '');
-    box.innerHTML = `<div style="max-width:580px;margin:0 auto">
-      <h1 style="font-size:25px;margin:0 0 10px;color:#fff">SpK Numbers Academy</h1>
-      <div style="background:#fff;color:#1f2733;border-radius:14px;padding:18px;margin:14px 0">
-        <h2 style="font-size:19px;margin:0 0 8px;color:#b3261e">${title}</h2>
-        <p style="margin:0 0 12px">${msg}</p>
-        ${lid ? `<p style="margin:4px 0;font-size:14px;color:#555">Licence: <b>${lid}</b></p>` : ''}
-        ${dev ? `<p style="margin:4px 0;font-size:14px;color:#555">Device code: <b>${dev}</b></p>` : ''}
-        <p style="margin:12px 0 0;font-size:14px;color:#555">Learner profiles and progress are kept safe on this device.</p>
-        ${showRetry ? '<p style="margin:14px 0 0"><button id="spk-recheck" style="font:inherit;font-weight:700;padding:10px 18px;border:0;border-radius:10px;background:#0D9488;color:#fff;cursor:pointer">Check online now</button></p>' : ''}
-      </div>
-      <p style="font-size:14px;color:#dbe6f5">Silas Singili · M-Pesa, WhatsApp & calls: 0767036304 · spkafefa@gmail.com</p>
-    </div>`;
-    const btn = document.getElementById('spk-recheck');
-    if (btn) btn.onclick = () => checkStatus(true);
-  }
-
-  function hideLockOverlay() {
-    const box = document.getElementById('spk-remote-gate');
-    if (box) box.remove();
-  }
-
-  async function checkStatus(manual) {
-    const savedLock = localStorage.getItem(LOCK_KEY) || await idbGet(LOCK_KEY);
-    if (savedLock) {
-      showLockOverlay('Licence suspended', savedLock, true);
-    }
-
-    const info = window.SPKLIC && SPKLIC.info ? SPKLIC.info() : null;
-    const lid = norm(info && info.lid);
-    const dev = norm((info && info.dev) || localStorage.getItem('spk_device_v2'));
-
-    try {
-      const res = await fetch('./status.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) throw new Error('offline');
-      const data = await res.json();
-      const now = String(Date.now());
-      localStorage.setItem(SEEN_NET_KEY, now);
-      idbSet(SEEN_NET_KEY, now);
-
-      const list = Array.isArray(data.blocked) ? data.blocked.map(norm) : [];
-      const isBlocked = (lid && list.includes(lid)) || (dev && list.includes(dev));
-
-      if (isBlocked) {
-        const msg = data.message || 'This licence has been suspended. Contact Silas Singili (+255 767036304).';
-        localStorage.setItem(LOCK_KEY, msg);
-        idbSet(LOCK_KEY, msg);
-        showLockOverlay('Licence suspended', msg, true);
-      } else {
-        localStorage.removeItem(LOCK_KEY);
-        idbSet(LOCK_KEY, '');
-        hideLockOverlay();
-      }
-    } catch (e) {
-      const lastNet = Number(localStorage.getItem(SEEN_NET_KEY) || await idbGet(SEEN_NET_KEY)) || Date.now();
-      if (!localStorage.getItem(SEEN_NET_KEY)) {
-        localStorage.setItem(SEEN_NET_KEY, String(lastNet));
-        idbSet(SEEN_NET_KEY, String(lastNet));
-      }
-      const daysOffline = (Date.now() - lastNet) / 864e5;
-      if (daysOffline > MAX_OFFLINE_DAYS) {
-        showLockOverlay('Quick online check needed', 'Please turn on mobile data or Wi-Fi for a few seconds so SpK Numbers Academy can verify your licence.', true);
-      } else if (manual) {
-        alert('Still offline. Please check your internet connection and try again.');
-      }
-    }
-  }
-
-  window.addEventListener('online', () => checkStatus(false));
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(() => checkStatus(false), 800));
-  else setTimeout(() => checkStatus(false), 800);
-})();
-<script>
-(function () {
-  const ACC_KEY = 'spk_guardian_acc_v1';
-  const PLANS = [
-    { id: 'ind', name: 'Individual', price: 'TZS 20,000', desc: '1 authorised device · 1 learner' },
-    { id: 'fam', name: 'Family', price: 'TZS 35,000', desc: '2 authorised devices · 2 learners per device' },
-    { id: 'pre', name: 'Premium Family', price: 'TZS 60,000', desc: '4 authorised devices · 3 learners per device' }
-  ];
-
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const getAcc = () => { try { return JSON.parse(localStorage.getItem(ACC_KEY) || 'null'); } catch (e) { return null; } };
-  const saveAcc = (obj) => localStorage.setItem(ACC_KEY, JSON.stringify(obj));
-
-  function getDeviceCode() {
-    const info = window.SPKLIC && SPKLIC.info ? SPKLIC.info() : null;
-    const raw = (info && info.dev) || localStorage.getItem('spk_device_v2') || '';
-    const clean = raw.toUpperCase().replace(/[^0-9A-Z]/g, '');
-    return clean.length === 10 ? clean.slice(0, 5) + '-' + clean.slice(5) : (raw || 'LOADING...');
-  }
-
-  function injectStyles() {
-    if (document.getElementById('spk-access-css')) return;
-    const st = document.createElement('style');
-    st.id = 'spk-access-css';
-    st.textContent = `
-      #spk-access-portal{position:fixed;inset:0;z-index:99990;background:#eef3f9;color:#1e293b;overflow-y:auto;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:18px 14px 36px}
-      .spk-wrap{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:start}
-      @media(max-width:820px){.spk-wrap{grid-template-columns:1fr}}
-      .spk-card{background:#fff;border:1.5px solid #cbd5e1;border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
-      .spk-title{font-size:22px;font-weight:800;color:#173F70;margin:0 0 2px}
-      .spk-sub{font-size:13.5px;color:#475569;margin:0 0 10px}
-      .spk-net{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#15803d;margin-bottom:14px}
-      .spk-net.off{background:#fef3c7;color:#b45309}
-      .spk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-      .spk-tab{font:inherit;font-weight:700;font-size:14px;padding:10px 8px;border-radius:11px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;cursor:pointer;text-align:center}
-      .spk-tab.on{background:#173F70;color:#fff;border-color:#173F70}
-      .spk-panel{border:1.5px solid #bfdbfe;background:#f8fbff;border-radius:14px;padding:15px}
-      .spk-panel-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-      .spk-panel-hd b{font-size:16px;color:#173F70}
-      .spk-panel-hd span{font-size:12.5px;font-weight:700;color:#1d4ed8}
-      .spk-hint{font-size:13px;color:#475569;margin:0 0 12px}
-      .spk-lbl{display:block;font-size:12.5px;font-weight:800;color:#334155;margin:10px 0 4px}
-      .spk-in,.spk-sel{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a}
-      .spk-in:focus,.spk-sel:focus{outline:none;border-color:#1d4ed8}
-      .spk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-      @media(max-width:520px){.spk-grid2{grid-template-columns:1fr}}
-      .spk-btn{width:100%;font:inherit;font-weight:800;font-size:15px;padding:12px 16px;border:0;border-radius:11px;background:#1d4ed8;color:#fff;cursor:pointer;margin-top:14px}
-      .spk-btn.teal{background:#0D9488}
-      .spk-plans3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-      @media(max-width:600px){.spk-plans3{grid-template-columns:1fr}}
-      .spk-pbox{border:1.5px solid #cbd5e1;border-radius:11px;padding:10px;background:#fff;cursor:pointer;text-align:left}
-      .spk-pbox.on{border-color:#0D9488;background:#f0fdfa;box-shadow:0 0 0 1.5px #0D9488}
-      .spk-pbox .pn{font-weight:800;font-size:13.5px;color:#0f172a}
-      .spk-pbox .pp{font-weight:800;font-size:15px;color:#0D9488;margin:2px 0}
-      .spk-pbox .pd{font-size:11.5px;color:#475569}
-      .spk-devbox{background:#f1f5f9;border:1.5px solid #cbd5e1;border-radius:11px;padding:11px 13px;margin:8px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-      .spk-devcode{font:800 17px/1.2 ui-monospace,Consolas,monospace;color:#173F70;letter-spacing:.5px}
-      .spk-copybtn{font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:8px;border:1px solid #94a3b8;background:#fff;cursor:pointer}
-      .spk-side-plan{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;margin-top:8px;background:#f8fafc}
-      .spk-err{color:#b91c1c;font-size:13px;font-weight:700;margin-top:8px}
-      .spk-ok{color:#15803d;font-size:13px;font-weight:700;margin-top:8px}
-      .spk-link{background:none;border:0;color:#1d4ed8;font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0;margin-top:10px;text-decoration:underline}
-    `;
-    document.head.appendChild(st);
-  }
-
-  function applyOfflineKey(rawKey) {
-    const cleanKey = String(rawKey || '').trim();
-    if (!cleanKey) return false;
-    // Feed into native SPKLIC gate input if present, otherwise store directly
-    const nativeInput = document.querySelector('#spk-gate textarea, #spk-gate input[type="text"]');
-    const nativeBtn = document.querySelector('#spk-gate button');
-    if (nativeInput && nativeBtn) {
-      nativeInput.value = cleanKey;
-      nativeInput.dispatchEvent(new Event('input', { bubbles: true }));
-      nativeBtn.click();
-      return true;
-    }
-    return false;
-  }
-
-  function renderPortal(defaultTab) {
-    injectStyles();
-    let root = document.getElementById('spk-access-portal');
-    if (!root) {
-      root = document.createElement('div');
-      root.id = 'spk-access-portal';
-      document.body.appendChild(root);
-    }
-
-    let tab = defaultTab || 'activate';
-    let selPlan = 1; // Family default
-
-    function draw() {
-      const dev = getDeviceCode();
-      const online = navigator.onLine;
-      const acc = getAcc();
-
-      let bodyHtml = '';
-      if (tab === 'activate') {
-        bodyHtml = `
-          <div class="spk-panel">
-            <div class="spk-panel-hd">
-              <b>✨ Simple 1-Step Activation</b>
-              <span>Register & Activate in One Click</span>
-            </div>
-            <p class="spk-hint">Paste the <b>Activation Key (SPK-...)</b> sent by WhatsApp/SMS for this device.</p>
-            <label class="spk-lbl">Activation Key</label>
-            <input class="spk-in" id="sa-key" placeholder="SPK-..." autocomplete="off">
-            <label class="spk-lbl" style="margin-top:14px">YOUR QUICK ACCOUNT SETUP (PARENT / TEACHER / GUARDIAN)</label>
-            <div class="spk-grid2">
-              <input class="spk-in" id="sa-name" placeholder="Your Full Name (e.g. Mama Kend)" value="${esc(acc ? acc.name : '')}">
-              <input class="spk-in" id="sa-contact" placeholder="Phone / Email (e.g. 0712345678)" value="${esc(acc ? acc.contact : '')}">
-              <select class="spk-sel" id="sa-role">
-                <option value="Parent">Parent</option>
-                <option value="Teacher">Teacher</option>
-                <option value="Guardian">Guardian</option>
-              </select>
-              <input class="spk-in" id="sa-pass" type="password" placeholder="Create Password (min 6 chars)">
-            </div>
-            <button class="spk-btn" id="sa-go">Register & Start Learning</button>
-            <div id="sa-msg"></div>
-          </div>`;
-      } else if (tab === 'buy') {
-        bodyHtml = `
-          <div class="spk-panel" style="border-color:#99f6e4;background:#f4fbfa">
-            <div class="spk-panel-hd">
-              <b style="color:#0f766e">🛒 Simple 3-Step Order</b>
-            </div>
-            <p class="spk-hint">Select your plan below, pay via Mobile Money to <b>0767 036304 (Silas Singili)</b>, enter your payment reference, and request your activation key.</p>
-            <div class="spk-plans3">
-              ${PLANS.map((p, i) => `
-                <button type="button" class="spk-pbox ${selPlan === i ? 'on' : ''}" data-p="${i}">
-                  <div class="pn">${p.name}</div>
-                  <div class="pp">${p.price}</div>
-                  <div class="pd">${p.desc}</div>
-                </button>`).join('')}
-            </div>
-            <div class="spk-grid2">
-              <input class="spk-in" id="sb-name" placeholder="Your Full Name / School">
-              <input class="spk-in" id="sb-contact" placeholder="WhatsApp Phone / Email">
-              <select class="spk-sel" id="sb-role">
-                <option value="Parent">Parent</option>
-                <option value="Teacher">Teacher</option>
-                <option value="Guardian">Guardian</option>
-              </select>
-              <select class="spk-sel" id="sb-meth">
-                <option>Vodacom M-Pesa</option>
-                <option>Mixx by Yas</option>
-                <option>Airtel Money</option>
-                <option>HaloPesa</option>
-                <option>Selar Online Checkout</option>
-              </select>
-            </div>
-            <input class="spk-in" id="sb-ref" style="margin-top:10px" placeholder="Payment Transaction ID / Reference (or 'Request invoice')">
-            <button class="spk-btn teal" id="sb-go">Submit Order for Activation Key</button>
-            <div id="sb-msg"></div>
-          </div>`;
-      } else {
-        bodyHtml = `
-          <div class="spk-panel">
-            <p class="spk-hint"><b>Returning Parent / Teacher / Guardian:</b> Sign in with your phone/email or name and password. New customer? Use <b>Start / Activate</b> to register and activate in one step.</p>
-            <label class="spk-lbl">Name or Phone / Email</label>
-            <input class="spk-in" id="si-user" placeholder="e.g. 0712345678" value="${esc(acc ? acc.contact : '')}">
-            <label class="spk-lbl">Password</label>
-            <input class="spk-in" id="si-pass" type="password" placeholder="Enter your password">
-            <button class="spk-btn" id="si-go">👤 Sign In to Parent / Teacher Area</button>
-            <div style="text-align:right">
-              <button type="button" class="spk-link" id="si-rec">Forgot password? Recover with Device Code</button>
-            </div>
-            <div id="si-msg"></div>
-          </div>`;
-      }
-
-      root.innerHTML = `
-        <div class="spk-wrap">
-          <div class="spk-card">
-            <h1 class="spk-title">SpK Numbers Academy Access</h1>
-            <p class="spk-sub">Separate Parent/Teacher/Guardian & Learner Environments</p>
-            <div class="spk-net ${online ? '' : 'off'}">${online ? '📶 Online' : '📴 Offline Mode'}</div>
-            <div class="spk-tabs">
-              <button type="button" class="spk-tab ${tab === 'activate' ? 'on' : ''}" data-t="activate">Start / Activate</button>
-              <button type="button" class="spk-tab ${tab === 'buy' ? 'on' : ''}" data-t="buy">Buy Licence</button>
-              <button type="button" class="spk-tab ${tab === 'signin' ? 'on' : ''}" data-t="signin">Sign In</button>
-            </div>
-            ${bodyHtml}
-          </div>
-
-          <div style="display:grid;gap:16px">
-            <div class="spk-card">
-              <h2 style="font-size:16px;margin:0 0 8px;color:#173F70">📱 This Device Identification</h2>
-              <div class="spk-devbox">
-                <div>
-                  <div style="font-size:11.5px;color:#475569">Browser Device ID (share with seller for key binding)</div>
-                  <div class="spk-devcode" id="spk-dev-txt">${esc(dev)}</div>
-                </div>
-                <button type="button" class="spk-copybtn" id="spk-copy-dev">Copy</button>
-              </div>
-              <p style="font-size:12.5px;color:#475569;margin:0">Device identifiers manage authorised slots per licence. Add this app to your Home Screen before activating so your device code stays permanent.</p>
-            </div>
-
-            <div class="spk-card">
-              <h2 style="font-size:16px;margin:0 0 4px;color:#173F70">Commercial Licence Plans (Tanzania)</h2>
-              <p style="font-size:12.5px;color:#475569;margin:0 0 6px">Covers the full Government school year + 60 days' grace.</p>
-              ${PLANS.map((p) => `
-                <div class="spk-side-plan">
-                  <div>
-                    <div style="font-weight:800;font-size:14px;color:#0f172a">${p.name}</div>
-                    <div style="font-size:12px;color:#475569">${p.desc}</div>
-                  </div>
-                  <div style="font-weight:800;font-size:14.5px;color:#0D9488">${p.price}</div>
-                </div>`).join('')}
-            </div>
-          </div>
-        </div>`;
-
-      root.querySelectorAll('.spk-tab').forEach((b) => (b.onclick = () => { tab = b.dataset.t; draw(); }));
-      root.querySelectorAll('.spk-pbox').forEach((b) => (b.onclick = () => { selPlan = Number(b.dataset.p); draw(); }));
-
-      const cp = document.getElementById('spk-copy-dev');
-      if (cp) cp.onclick = () => navigator.clipboard.writeText(dev).then(() => { cp.textContent = 'Copied!'; setTimeout(() => (cp.textContent = 'Copy'), 2000); });
-
-      if (tab === 'activate') {
-        document.getElementById('sa-go').onclick = () => {
-          const msg = document.getElementById('sa-msg');
-          const key = document.getElementById('sa-key').value.trim();
-          const name = document.getElementById('sa-name').value.trim();
-          const contact = document.getElementById('sa-contact').value.trim();
-          const role = document.getElementById('sa-role').value;
-          const pass = document.getElementById('sa-pass').value;
-          if (!key) return (msg.innerHTML = '<div class="spk-err">Please paste your Activation Key (SPK-...).</div>');
-          if (!name) return (msg.innerHTML = '<div class="spk-err">Please enter your Full Name.</div>');
-          if (pass.length < 6) return (msg.innerHTML = '<div class="spk-err">Create a password with at least 6 characters.</div>');
-
-          saveAcc({ name, contact, role, pass });
-          applyOfflineKey(key);
-          setTimeout(() => {
-            if (localStorage.getItem('spk_key_v2')) {
-              root.remove();
-            } else {
-              msg.innerHTML = '<div class="spk-err">Invalid key for this Device ID (' + esc(dev) + '). Please check the key and try again.</div>';
-            }
-          }, 250);
-        };
-      } else if (tab === 'buy') {
-        document.getElementById('sb-go').onclick = () => {
-          const msg = document.getElementById('sb-msg');
-          const p = PLANS[selPlan];
-          const name = document.getElementById('sb-name').value.trim();
-          const contact = document.getElementById('sb-contact').value.trim();
-          const role = document.getElementById('sb-role').value;
-          const meth = document.getElementById('sb-meth').value;
-          const ref = document.getElementById('sb-ref').value.trim();
-          if (!name) return (msg.innerHTML = '<div class="spk-err">Enter your Full Name or School name.</div>');
-          if (!ref) return (msg.innerHTML = '<div class="spk-err">Enter your Mobile Money Transaction ID or type "Request invoice".</div>');
-          const waText = `Habari Silas Singili! Order for SpK Numbers Academy:\nPlan: ${p.name} (${p.price})\nName: ${name} (${role})\nContact: ${contact || 'N/A'}\nPayment: ${meth} (Ref: ${ref})\nDevice ID: ${dev}`;
-          msg.innerHTML = '<div class="spk-ok">Opening WhatsApp to send your order & Device ID for instant activation...</div>';
-          window.open('https://wa.me' + encodeURIComponent(waText), '_blank', 'noopener');
-        };
-      } else {
-        document.getElementById('si-go').onclick = () => {
-          const msg = document.getElementById('si-msg');
-          const u = document.getElementById('si-user').value.trim().toLowerCase();
-          const p = document.getElementById('si-pass').value;
-          const saved = getAcc();
-          if (!saved) return (msg.innerHTML = '<div class="spk-err">No Parent/Teacher account found on this device yet. Use Start / Activate first.</div>');
-          if ((u === saved.contact.toLowerCase() || u === saved.name.toLowerCase()) && p === saved.pass) {
-            if (localStorage.getItem('spk_key_v2')) {
-              root.remove();
-              setTimeout(() => {
-                const ptBtn = Array.from(document.querySelectorAll('button')).find((b) => /parent\s*\/\s*teacher/i.test(b.textContent));
-                if (ptBtn) ptBtn.click();
-              }, 200);
-            } else {
-              tab = 'activate';
-              draw();
-            }
-          } else {
-            msg.innerHTML = '<div class="spk-err">Incorrect Name/Phone or Password.</div>';
-          }
-        };
-        document.getElementById('si-rec').onclick = () => {
-          const msg = document.getElementById('si-msg');
-          const saved = getAcc();
-          if (!saved) return (msg.innerHTML = '<div class="spk-err">No account registered on this device yet.</div>');
-          const code = prompt('Enter your Device ID (' + dev + ') to reset your Parent/Teacher password:');
-          if (code && code.toUpperCase().replace(/[^0-9A-Z]/g, '') === dev.replace(/[^0-9A-Z]/g, '')) {
-            const np = prompt('Enter a new password (min 6 characters):');
-            if (np && np.length >= 6) {
-              saved.pass = np;
-              saveAcc(saved);
-              msg.innerHTML = '<div class="spk-ok">Password updated! You can sign in now.</div>';
-            }
-          }
-        };
-      }
-    }
-
-    draw();
-  }
-
-  function bootPortal() {
-    // Show portal whenever the device does not yet have an active key
-    if (!localStorage.getItem('spk_key_v2')) {
-      renderPortal('activate');
-    }
-    // Also allow opening Parent/Teacher Sign-In from inside the app
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
-      if (btn && /parent\s*\/\s*teacher/i.test(btn.textContent) && getAcc()) {
-        // Optional password gate before entering Parent / Teacher area
-        if (!sessionStorage.getItem('spk_pt_unlocked')) {
-          e.stopPropagation();
-          e.preventDefault();
-          const saved = getAcc();
-          const pw = prompt('Parent / Teacher Area (' + saved.name + ')\nEnter your password to continue:');
-          if (pw === saved.pass) {
-            sessionStorage.setItem('spk_pt_unlocked', '1');
-            btn.click();
-          } else if (pw !== null) {
-            alert('Incorrect Parent / Teacher password.');
-          }
-        }
-      }
-    }, true);
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bootPortal, 350));
-  else setTimeout(bootPortal, 350);
-})();
-</script>
-
-
 </body>
 </html>

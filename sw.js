@@ -1,61 +1,26 @@
-const CACHE_NAME = 'spk-cache-v2'; // Bump this number (v3, v4...) whenever you update files
-const ASSETS_TO_CACHE = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-180.png'
-  // Keep any other local icons/audio/CSS files you already list here
-];
-
-// 1. Install: Cache core files and activate immediately without waiting
-self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
-  );
+// SpK Numbers Academy service worker. Version: 2026.12.24-1
+// Network-first for the app page and status.json (buyers get updates as soon as they are online),
+// with the cached copy as the fallback when offline. Icons and the manifest: cache first, refreshed in the background.
+const CACHE = 'spk-2026.12.24-1';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('spk-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+const fresh = (req, key, ms) => new Promise((resolve, reject) => {
+  const t = setTimeout(() => reject(new Error('slow')), ms);
+  fetch(req, { cache: 'no-store' }).then((r) => { clearTimeout(t); if (r && r.ok) caches.open(CACHE).then((c) => c.put(key, r.clone())); resolve(r); }, (err) => { clearTimeout(t); reject(err); });
 });
-
-// 2. Activate: Delete old caches and take control of all open tabs immediately
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            return caches.delete(cache);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
-  );
-});
-
-// 3. Fetch: Network-first for HTML (always gets latest updates online), Cache-first for assets
-self.addEventListener('fetch', (event) => {
-  // Always bypass cache for your status.json revocation check
-  if (event.request.url.includes('status.json')) {
-    event.respondWith(fetch(event.request));
+self.addEventListener('fetch', (e) => {
+  const req = e.request; if (req.method !== 'GET') return;
+  const url = new URL(req.url); if (url.origin !== location.origin) return;
+  const page = req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname);
+  const status = /\/status\.json$/.test(url.pathname);
+  if (page || status) {
+    const key = page ? './index.html' : './status.json';
+    e.respondWith(fresh(req, key, page ? 6000 : 8000).catch(() => caches.match(key, { ignoreSearch: true }).then((hit) => hit || (status ? new Response('{"blocked":[]}', { headers: { 'Content-Type': 'application/json' } }) : Response.error()))));
     return;
   }
-
-  // For page navigation (index.html), try network first, fall back to cache when offline
-  if (event.request.mode === 'navigate' || event.request.url.endsWith('index.html')) {
-    event.respondWith(
-      fetch(event.request)
-        .then((networkResponse) => {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
-          return networkResponse;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  // For images/icons/other static assets: serve from cache, fallback to network
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      return cachedResponse || fetch(event.request);
-    })
-  );
+  e.respondWith(caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true }).then((hit) => {
+    const net = fetch(req).then((r) => { if (r && r.ok) c.put(req, r.clone()); return r; }).catch(() => hit);
+    return hit || net;
+  })));
 });
