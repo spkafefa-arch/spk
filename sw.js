@@ -1,7 +1,7 @@
-// SpK Numbers Academy service worker. Version: 2026.12.24-1
+// SpK Numbers Academy service worker. Version: 2026.12.24-2
 // Network-first for the app page and status.json (buyers get updates as soon as they are online),
 // with the cached copy as the fallback when offline. Icons and the manifest: cache first, refreshed in the background.
-const CACHE = 'spk-2026.12.24-1';
+const CACHE = 'spk-2026.12.24-2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('spk-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
